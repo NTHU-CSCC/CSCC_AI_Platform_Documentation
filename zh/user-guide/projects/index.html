@@ -3158,6 +3158,7 @@
 </code></pre></div>
 <ul>
 <li>工作的所有 GPU Pod 一起開始，要嘛全部啟動，要嘛一個都不啟動。等待期間沒有任何東西在跑，也不算 GPU 時數。</li>
+<li>叢集的空閒 GPU 不夠分給每個 Pod 時（同一個 Pod 的 GPU 要在同一台節點上），平台一個 Pod 都不建立，所以工作在等其餘 GPU 時不會先佔著一部分。工作的狀態訊息會寫目前有幾張空閒 GPU。平台會隔越來越久重試一次，大約 2.6 小時後還是放不下，工作就會失敗。</li>
 <li>GPU 時數從容器開始執行時算起。</li>
 <li><code>Job</code>、<code>Deployment</code> 和 <code>Pod</code> 都可以用。同樣的註記寫在 config file 裡，從儀表板、API 和 CLI 部署都有效。</li>
 <li>沒有 GPU Pod 的 gang 工作，開始執行時會失敗，訊息是 <code>cscc.io/gang needs GPU pods</code>。</li>

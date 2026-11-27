@@ -2488,6 +2488,7 @@
 <p>設定 <code>X-CSCC-Gang: true</code> 時：</p>
 <ul>
 <li>工作階段會一次啟動 <code>X-CSCC-GPUs</code> 個 worker。只要其中有一張 GPU 還在忙，就一個 worker 都不啟動，也不算 GPU 時數。</li>
+<li>叢集的空閒 GPU 不夠每個 worker 一張時，平台連 head 帶 worker 都不建立，所以工作階段在等其餘 GPU 時不會先佔著一部分。Ray client 會收到「稍後重試」。大約 2.6 小時後還是放不下，工作階段就會失敗。</li>
 <li>所有 worker 都拿到 GPU 後才開始算 GPU 時數。之後 worker 會留到工作階段結束，一直算 GPU 時數，沒有工作在跑也一樣。用完請在 <strong>Ray</strong> 分頁選 <strong>結束工作階段</strong>。</li>
 <li>配額不夠給你要的全部 GPU 時，提交會直接失敗，不會改給比較少張。</li>
 <li>請選沒有 <em>(Preemptible)</em> 的佇列：只要一個 worker 被停掉，整個工作就會中斷。</li>

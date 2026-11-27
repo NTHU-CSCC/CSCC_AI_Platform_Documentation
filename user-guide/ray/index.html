@@ -2488,6 +2488,7 @@
 <p>With <code>X-CSCC-Gang: true</code>:</p>
 <ul>
 <li>The session starts all <code>X-CSCC-GPUs</code> workers together. While any of those GPUs is busy, no worker starts and no GPU hours count.</li>
+<li>Until the cluster has a free GPU for every worker, the platform creates neither the head nor the workers, so the session does not hold GPUs while it waits for the rest. Your Ray client is told to retry. If it still does not fit after about 2.6 hours, the session fails.</li>
 <li>GPU hours start when all the workers have their GPUs. The workers then stay until the session ends and keep counting GPU hours, even with no job running. Select <strong>End session</strong> on the <strong>Ray</strong> tab when you are done.</li>
 <li>If your quota cannot cover every GPU you asked for, the submit fails instead of giving you fewer.</li>
 <li>Pick a queue without <em>(Preemptible)</em>: if one worker is stopped, the whole job stops.</li>

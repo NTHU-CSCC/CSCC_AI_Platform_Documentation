@@ -3164,6 +3164,7 @@ group already has.</p>
 </code></pre></div>
 <ul>
 <li>All the job's GPU pods start together or none starts. While it waits, nothing runs and no GPU hours count.</li>
+<li>Until the cluster has free GPUs for every pod (a pod's GPUs all on one node), the platform creates none of them, so the job does not hold GPUs while it waits for the rest. The job's status message gives the number of free GPUs. The platform retries with longer and longer gaps, and the job fails if it still does not fit after about 2.6 hours.</li>
 <li>GPU hours start when the containers start.</li>
 <li>This works for a <code>Job</code>, a <code>Deployment</code> and a <code>Pod</code>. The same annotation in a config file works from the dashboard, the API and the CLI.</li>
 <li>A gang job with no GPU pods fails when it starts, with the message <code>cscc.io/gang needs GPU pods</code>.</li>
