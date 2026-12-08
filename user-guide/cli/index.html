@@ -2053,6 +2053,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ai-agents-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI agents (MCP)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#token-management" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2676,6 +2687,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#ai-agents-mcp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        AI agents (MCP)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#token-management" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2718,7 +2740,7 @@
 
 
 <h1 id="command-line-interface">Command Line Interface<a class="headerlink" href="#command-line-interface" title="Permanent link">&para;</a></h1>
-<p><code>cscc-cli</code> signs in, builds images, follows build logs, runs <code>docker</code> in the IDE and manages your API tokens.</p>
+<p><code>cscc-cli</code> signs in, builds images, follows build logs, runs <code>docker</code> in the IDE, manages your API tokens and connects AI agents to the platform.</p>
 <p><strong>Who can use it:</strong> everyone who is signed in.</p>
 <hr />
 <h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
@@ -3171,6 +3193,71 @@ docker<span class="w"> </span>images
 </tr>
 </tbody>
 </table>
+<hr />
+<h2 id="ai-agents-mcp">AI agents (MCP)<a class="headerlink" href="#ai-agents-mcp" title="Permanent link">&para;</a></h2>
+<p><code>cscc-cli mcp</code> lets an AI agent on your computer, such as Claude Code, Cursor or VS Code, use the platform through <a href="https://modelcontextprotocol.io">MCP</a>. It signs in with your <code>cscc-cli login</code>, or with <code>CSCC_API_URL</code> and <code>CSCC_API_TOKEN</code>, so the agent can do only what your API token can.</p>
+<p>Add it to your agent's MCP settings:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"cscc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cscc-cli"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"mcp"</span><span class="p">]</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Sign in once with <code>cscc-cli login</code> (see <a href="#login">Login</a>) instead of putting a token in the agent's settings, which often sit in a project folder that gets committed.</p>
+<p>Without <code>confirm=true</code>, a tool that creates, deletes, submits or cancels something returns the exact request and sends nothing. The agent decides when to confirm, so keep your agent's approval prompt on for these tools.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>whoami</code></td>
+<td>Shows your user and role</td>
+</tr>
+<tr>
+<td><code>list_projects</code></td>
+<td>Lists your projects and their IDs</td>
+</tr>
+<tr>
+<td><code>list_queues</code></td>
+<td>Lists the scheduling queues a project's plan allows</td>
+</tr>
+<tr>
+<td><code>list_gpu_claims</code></td>
+<td>Lists a project's GPU claims</td>
+</tr>
+<tr>
+<td><code>create_gpu_claim</code></td>
+<td>Creates a GPU claim, which uses your GPU quota</td>
+</tr>
+<tr>
+<td><code>delete_gpu_claim</code></td>
+<td>Deletes a GPU claim; refused while a job uses it</td>
+</tr>
+<tr>
+<td><code>submit_job</code></td>
+<td>Saves YAML as a new config file and queues it</td>
+</tr>
+<tr>
+<td><code>get_job</code></td>
+<td>Shows whether a submitted job is running</td>
+</tr>
+<tr>
+<td><code>cancel_job</code></td>
+<td>Stops a submitted job; its config file stays</td>
+</tr>
+</tbody>
+</table>
+<details class="note">
+<summary>Advanced: HTTP mode</summary>
+<p><code>cscc-cli mcp --transport http</code> (or <code>CSCC_MCP_TRANSPORT=http</code>) serves the same tools at <code>http://127.0.0.1:8090/mcp</code> (change it with <code>--listen</code> or <code>CSCC_MCP_LISTEN</code>). Each call uses the caller's own <code>Authorization: Bearer cscc_...</code> header, never your saved login. <code>CSCC_MCP_TIMEOUT</code> (default <code>30s</code>) limits each call to the platform.</p>
+</details>
 <hr />
 <h2 id="token-management">Token Management<a class="headerlink" href="#token-management" title="Permanent link">&para;</a></h2>
 <p>List your active API tokens:</p>
