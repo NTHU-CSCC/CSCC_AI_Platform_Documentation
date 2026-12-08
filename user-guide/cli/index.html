@@ -3195,18 +3195,21 @@ docker<span class="w"> </span>images
 </table>
 <hr />
 <h2 id="ai-agents-mcp">AI agents (MCP)<a class="headerlink" href="#ai-agents-mcp" title="Permanent link">&para;</a></h2>
-<p><code>cscc-cli mcp</code> lets an AI agent on your computer, such as Claude Code, Cursor or VS Code, use the platform through <a href="https://modelcontextprotocol.io">MCP</a>. It signs in with your <code>cscc-cli login</code>, or with <code>CSCC_API_URL</code> and <code>CSCC_API_TOKEN</code>, so the agent can do only what your API token can.</p>
-<p>Add it to your agent's MCP settings:</p>
+<p>An AI agent such as Claude Code or Cursor can use the platform through <a href="https://modelcontextprotocol.io">MCP</a>. It connects to the platform's MCP endpoint with your <code>cscc_...</code> API token, so the agent can do only what your token can.</p>
+<p>Add the endpoint to your agent's MCP settings, for example Claude Code's <code>.mcp.json</code>:</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"cscc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cscc-cli"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"mcp"</span><span class="p">]</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.cscc.nthu.edu.tw/api/v1/mcp"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"headers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"Authorization"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bearer ${CSCC_API_TOKEN}"</span>
+<span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>Sign in once with <code>cscc-cli login</code> (see <a href="#login">Login</a>) instead of putting a token in the agent's settings, which often sit in a project folder that gets committed.</p>
+<p>Create a token under <strong>Settings → API Key &amp; CLI</strong> and pass it to the agent in the <code>CSCC_API_TOKEN</code> environment variable. Cursor writes the variable as <code>${env:CSCC_API_TOKEN}</code>. Never write the token into the settings file: these files often sit in a project folder that gets committed. The agent needs the same network access as <code>cscc-cli</code>, and must trust the <strong>Root certificate</strong> from <a href="../settings/#downloads">Downloads</a>; for Node-based agents such as Claude Code, set <code>NODE_EXTRA_CA_CERTS</code> to that file.</p>
 <p>Without <code>confirm=true</code>, a tool that creates, deletes, submits or cancels something returns the exact request and sends nothing. The agent decides when to confirm, so keep your agent's approval prompt on for these tools.</p>
 <table>
 <thead>
@@ -3254,10 +3257,6 @@ docker<span class="w"> </span>images
 </tr>
 </tbody>
 </table>
-<details class="note">
-<summary>Advanced: HTTP mode</summary>
-<p><code>cscc-cli mcp --transport http</code> (or <code>CSCC_MCP_TRANSPORT=http</code>) serves the same tools at <code>http://127.0.0.1:8090/mcp</code> (change it with <code>--listen</code> or <code>CSCC_MCP_LISTEN</code>). Each call uses the caller's own <code>Authorization: Bearer cscc_...</code> header, never your saved login. <code>CSCC_MCP_TIMEOUT</code> (default <code>30s</code>) limits each call to the platform.</p>
-</details>
 <hr />
 <h2 id="token-management">Token Management<a class="headerlink" href="#token-management" title="Permanent link">&para;</a></h2>
 <p>List your active API tokens:</p>

@@ -3194,18 +3194,21 @@ docker<span class="w"> </span>images
 </table>
 <hr />
 <h2 id="ai-agents-mcp">AI 代理（MCP）<a class="headerlink" href="#ai-agents-mcp" title="Permanent link">&para;</a></h2>
-<p><code>cscc-cli mcp</code> 讓你電腦上的 AI 代理（例如 Claude Code、Cursor、VS Code）透過 <a href="https://modelcontextprotocol.io">MCP</a> 使用平台。它沿用你的 <code>cscc-cli login</code> 登入，或讀 <code>CSCC_API_URL</code> 和 <code>CSCC_API_TOKEN</code>，所以代理能做的事不會超過你的 API token。</p>
-<p>在代理的 MCP 設定加入：</p>
+<p>Claude Code、Cursor 這類 AI 代理可以透過 <a href="https://modelcontextprotocol.io">MCP</a> 使用平台。代理用你的 <code>cscc_...</code> API token 連到平台的 MCP 端點，能做的事不會超過這個 token。</p>
+<p>在代理的 MCP 設定加入，例如 Claude Code 的 <code>.mcp.json</code>：</p>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">"cscc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-<span class="w">      </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cscc-cli"</span><span class="p">,</span>
-<span class="w">      </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"mcp"</span><span class="p">]</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.cscc.nthu.edu.tw/api/v1/mcp"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"headers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"Authorization"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bearer ${CSCC_API_TOKEN}"</span>
+<span class="w">      </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 <span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>先用 <code>cscc-cli login</code> 登入一次（見<a href="#login">登入</a>），不要把 token 寫進代理的設定檔；這些設定檔常放在專案資料夾裡，容易被一起 commit。</p>
+<p>到 <strong>設定 → API Key 與 CLI</strong> 建立 token，用環境變數 <code>CSCC_API_TOKEN</code> 交給代理；Cursor 要寫成 <code>${env:CSCC_API_TOKEN}</code>。不要把 token 直接寫進設定檔，這些檔案常放在專案資料夾裡，容易被一起 commit。代理的網路條件跟 <code>cscc-cli</code> 一樣，也要信任<a href="../settings/#downloads">下載</a>裡的<strong>根憑證</strong>；Claude Code 這類用 Node 跑的代理，把 <code>NODE_EXTRA_CA_CERTS</code> 設成那個檔案。</p>
 <p>會建立、刪除、送出或取消東西的工具，沒有帶 <code>confirm=true</code> 時只回傳完整的請求，不會送出。何時確認由代理決定，所以這幾個工具要保留代理執行前的確認提示。</p>
 <table>
 <thead>
@@ -3253,10 +3256,6 @@ docker<span class="w"> </span>images
 </tr>
 </tbody>
 </table>
-<details class="note">
-<summary>進階：HTTP 模式</summary>
-<p><code>cscc-cli mcp --transport http</code>（或 <code>CSCC_MCP_TRANSPORT=http</code>）在 <code>http://127.0.0.1:8090/mcp</code> 提供同樣的工具（用 <code>--listen</code> 或 <code>CSCC_MCP_LISTEN</code> 更改）。每次呼叫都用呼叫者自己的 <code>Authorization: Bearer cscc_...</code> 標頭，不會用你存的登入。<code>CSCC_MCP_TIMEOUT</code>（預設 <code>30s</code>）限制每次呼叫平台的時間。</p>
-</details>
 <hr />
 <h2 id="token_2">Token 管理<a class="headerlink" href="#token_2" title="Permanent link">&para;</a></h2>
 <p>列出你有效的 API token：</p>
