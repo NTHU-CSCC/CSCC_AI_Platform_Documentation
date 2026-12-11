@@ -2053,6 +2053,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#shell-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        專案、job 與配額
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ai-agents-mcp" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2687,6 +2698,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#shell-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        專案、job 與配額
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ai-agents-mcp" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3193,6 +3215,73 @@ docker<span class="w"> </span>images
 </tbody>
 </table>
 <hr />
+<h2 id="shell-commands">專案、job 與配額<a class="headerlink" href="#shell-commands" title="Permanent link">&para;</a></h2>
+<p><a href="#ai-agents-mcp">MCP 工具</a>讓 AI agent 做的事，這些指令讓你在 shell 裡也能做，用同一個 token、同樣的權限。輸出是平台回傳的縮排 JSON，可以接 <code>jq</code>；log 則是純文字。被拒絕時（例如 403）會直接顯示平台的訊息。</p>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cscc-cli projects</code></td>
+<td>列出你的專案和 ID</td>
+</tr>
+<tr>
+<td><code>cscc-cli queues --project ID</code></td>
+<td>列出專案方案允許的佇列</td>
+</tr>
+<tr>
+<td><code>cscc-cli quota --project ID</code></td>
+<td>顯示你在專案目前的 GPU、CPU、記憶體用量和方案上限，以及專案本期的 GPU-hours 和上限</td>
+</tr>
+<tr>
+<td><code>cscc-cli claims list --project ID</code></td>
+<td>列出專案的 GPU claim</td>
+</tr>
+<tr>
+<td><code>cscc-cli claims create --project ID --name NAME [--gpus N] [--sm 1-100] [--vram-policy elastic\|hard_cap] [--vram 1-100] [--device-class CLASS]</code></td>
+<td>建立 GPU claim，會佔用你的 GPU 配額</td>
+</tr>
+<tr>
+<td><code>cscc-cli claims delete --project ID [--namespace NS] NAME</code></td>
+<td>刪除 GPU claim；有 job 在用時會被拒絕</td>
+</tr>
+<tr>
+<td><code>cscc-cli jobs submit --project ID --queue QUEUE --file job.yaml [--claim NAME] [--path P] [--message M]</code></td>
+<td>把 YAML 存成新的 config file並排進佇列，印出 version ID</td>
+</tr>
+<tr>
+<td><code>cscc-cli jobs get VERSION_ID</code></td>
+<td>顯示已送出 job 的 pod；空的代表還在排隊</td>
+</tr>
+<tr>
+<td><code>cscc-cli jobs cancel VERSION_ID</code></td>
+<td>停止已送出的 job，config file 會保留</td>
+</tr>
+<tr>
+<td><code>cscc-cli jobs gpu JOB_ID</code></td>
+<td>顯示 job 的 GPU 使用率；平台還沒有取樣時會回 404</td>
+</tr>
+<tr>
+<td><code>cscc-cli builds list --project ID</code></td>
+<td>列出專案的 build</td>
+</tr>
+<tr>
+<td><code>cscc-cli builds logs [--tail N] [--contains TEXT] JOB_NAME</code></td>
+<td>印出建置 log 最後 N 行符合的內容（預設 200，<code>0</code> 是全部）</td>
+</tr>
+</tbody>
+</table>
+<p>要開始建置還是用 <code>cscc-cli build</code>。不是每個帳號都能建置映像，不行的話平台會回 403。</p>
+<p>下面兩件事不用新指令：</p>
+<ul>
+<li><strong>列出 job、看 log。</strong> 在 IDE 以外，<code>cscc-cli docker ps -a</code> 會列出你的平台 job，<code>cscc-cli docker logs --tail 200 JOB_ID</code> 印出 job 的 log，要過濾就接 <code>grep</code>。</li>
+<li><strong>Ray job。</strong> 用 <code>ray</code> 指令，<code>--address</code> 指到專案的 Ray 端點（見 <a href="../ray/">Ray 工作</a>）：<code>ray job list</code>、<code>ray job status ID</code>、<code>ray job logs ID</code>。透過平台的 proxy，任何 <code>ray job</code> 指令（包括 <code>ray job list</code>），在你沒有 Ray session 時都會幫你開一個佔用 GPU 的 Ray session，所以先 <code>ray job submit</code> 再查。</li>
+</ul>
+<hr />
 <h2 id="ai-agents-mcp">AI 代理（MCP）<a class="headerlink" href="#ai-agents-mcp" title="Permanent link">&para;</a></h2>
 <p>Claude Code、Cursor 這類 AI 代理可以透過 <a href="https://modelcontextprotocol.io">MCP</a> 使用平台。代理用你的 <code>cscc_...</code> API token 連到平台的 MCP 端點，能做的事不會超過這個 token。</p>
 <p>在代理的 MCP 設定加入，例如 Claude Code 的 <code>.mcp.json</code>：</p>
@@ -3228,7 +3317,7 @@ docker<span class="w"> </span>images
 </tr>
 <tr>
 <td><code>list_queues</code></td>
-<td>列出專案計畫允許的排程佇列</td>
+<td>列出專案方案允許的排程佇列</td>
 </tr>
 <tr>
 <td><code>list_gpu_claims</code></td>
@@ -3240,7 +3329,7 @@ docker<span class="w"> </span>images
 </tr>
 <tr>
 <td><code>delete_gpu_claim</code></td>
-<td>刪除 GPU claim；有任務在用時會被拒絕</td>
+<td>刪除 GPU claim；有 job 在用時會被拒絕</td>
 </tr>
 <tr>
 <td><code>submit_job</code></td>
@@ -3248,11 +3337,47 @@ docker<span class="w"> </span>images
 </tr>
 <tr>
 <td><code>get_job</code></td>
-<td>查看送出的任務是否在執行</td>
+<td>查看送出的 job 是否在執行</td>
 </tr>
 <tr>
 <td><code>cancel_job</code></td>
-<td>停止送出的任務；它的 config file 會保留</td>
+<td>停止送出的 job；它的 config file 會保留</td>
+</tr>
+<tr>
+<td><code>list_jobs</code></td>
+<td>列出你最近的 job，附 ID 和狀態；<code>limit</code> 預設 50，最多 200</td>
+</tr>
+<tr>
+<td><code>job_logs</code></td>
+<td>顯示 job log 的結尾：<code>lines</code> 預設 200（最多 2000），<code>max_chars</code> 預設 20000（最多 50000）；<code>contains</code> 只留含該文字的行（區分大小寫，最多 200 字）</td>
+</tr>
+<tr>
+<td><code>job_gpu_summary</code></td>
+<td>顯示 job 的 GPU 使用率摘要；還沒有取樣資料時回 404</td>
+</tr>
+<tr>
+<td><code>ray_list_jobs</code></td>
+<td>列出你在這個專案的 Ray session 裡的 job；Ray session 必須已在執行，這個工具不會幫你啟動</td>
+</tr>
+<tr>
+<td><code>ray_get_job</code></td>
+<td>顯示單一 Ray job 的狀態與時間，同樣需要已在執行的 Ray session</td>
+</tr>
+<tr>
+<td><code>ray_job_logs</code></td>
+<td>顯示 Ray job log 的結尾，限制與 <code>contains</code> 同 <code>job_logs</code>，也需要已在執行的 Ray session</td>
+</tr>
+<tr>
+<td><code>project_quota</code></td>
+<td>顯示你在專案的 GPU、CPU、記憶體用量和方案上限，以及專案本期的 GPU-hours 和上限</td>
+</tr>
+<tr>
+<td><code>list_builds</code></td>
+<td>列出專案的 image build 和狀態，以及 <code>build_log</code> 要用的 <code>job_name</code></td>
+</tr>
+<tr>
+<td><code>build_log</code></td>
+<td>顯示 build log 的結尾，限制與 <code>contains</code> 同 <code>job_logs</code></td>
 </tr>
 </tbody>
 </table>

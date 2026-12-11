@@ -2053,6 +2053,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#shell-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Projects, jobs and quotas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ai-agents-mcp" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2687,6 +2698,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#shell-commands" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Projects, jobs and quotas
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#ai-agents-mcp" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -3194,6 +3216,73 @@ docker<span class="w"> </span>images
 </tbody>
 </table>
 <hr />
+<h2 id="shell-commands">Projects, jobs and quotas<a class="headerlink" href="#shell-commands" title="Permanent link">&para;</a></h2>
+<p>These commands do from a shell what the <a href="#ai-agents-mcp">MCP tools</a> do for an agent, with the same token and the same permissions. They print the platform's answer as indented JSON, so <code>jq</code> can read it; logs print as plain text. A refusal such as 403 shows the platform's message.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cscc-cli projects</code></td>
+<td>Lists your projects and their IDs</td>
+</tr>
+<tr>
+<td><code>cscc-cli queues --project ID</code></td>
+<td>Lists the queues the project's plan allows</td>
+</tr>
+<tr>
+<td><code>cscc-cli quota --project ID</code></td>
+<td>Shows your live GPU, CPU and memory use in the project against its plan, and the project's GPU-hours this period against the limit</td>
+</tr>
+<tr>
+<td><code>cscc-cli claims list --project ID</code></td>
+<td>Lists the project's GPU claims</td>
+</tr>
+<tr>
+<td><code>cscc-cli claims create --project ID --name NAME [--gpus N] [--sm 1-100] [--vram-policy elastic\|hard_cap] [--vram 1-100] [--device-class CLASS]</code></td>
+<td>Creates a GPU claim, which uses your GPU quota</td>
+</tr>
+<tr>
+<td><code>cscc-cli claims delete --project ID [--namespace NS] NAME</code></td>
+<td>Deletes a GPU claim; refused while a job uses it</td>
+</tr>
+<tr>
+<td><code>cscc-cli jobs submit --project ID --queue QUEUE --file job.yaml [--claim NAME] [--path P] [--message M]</code></td>
+<td>Saves the YAML as a new config file and queues it; prints the version ID</td>
+</tr>
+<tr>
+<td><code>cscc-cli jobs get VERSION_ID</code></td>
+<td>Shows the pods of a submitted job; an empty list means it is still queued</td>
+</tr>
+<tr>
+<td><code>cscc-cli jobs cancel VERSION_ID</code></td>
+<td>Stops a submitted job; its config file stays</td>
+</tr>
+<tr>
+<td><code>cscc-cli jobs gpu JOB_ID</code></td>
+<td>Shows how much GPU a job used; the platform answers 404 until it has samples</td>
+</tr>
+<tr>
+<td><code>cscc-cli builds list --project ID</code></td>
+<td>Lists the project's image builds</td>
+</tr>
+<tr>
+<td><code>cscc-cli builds logs [--tail N] [--contains TEXT] JOB_NAME</code></td>
+<td>Prints the last N matching lines of a build log (200 by default, <code>0</code> for all)</td>
+</tr>
+</tbody>
+</table>
+<p>Starting a build is still <code>cscc-cli build</code>. Not every account can build images; if yours cannot, the platform answers 403.</p>
+<p>Two things need no new command:</p>
+<ul>
+<li><strong>List jobs and read their logs.</strong> Outside an IDE, <code>cscc-cli docker ps -a</code> lists your platform jobs and <code>cscc-cli docker logs --tail 200 JOB_ID</code> prints a job's log; pipe it through <code>grep</code> to filter.</li>
+<li><strong>Ray jobs.</strong> Use the <code>ray</code> command with <code>--address</code> set to your project's Ray endpoint, as in <a href="../ray/">Ray jobs</a>: <code>ray job list</code>, <code>ray job status ID</code> and <code>ray job logs ID</code>. Through the platform's proxy, every <code>ray job</code> command, <code>ray job list</code> included, starts a Ray session that holds GPUs for you if none is running, so run them only after <code>ray job submit</code>.</li>
+</ul>
+<hr />
 <h2 id="ai-agents-mcp">AI agents (MCP)<a class="headerlink" href="#ai-agents-mcp" title="Permanent link">&para;</a></h2>
 <p>An AI agent such as Claude Code or Cursor can use the platform through <a href="https://modelcontextprotocol.io">MCP</a>. It connects to the platform's MCP endpoint with your <code>cscc_...</code> API token, so the agent can do only what your token can.</p>
 <p>Add the endpoint to your agent's MCP settings, for example Claude Code's <code>.mcp.json</code>:</p>
@@ -3254,6 +3343,42 @@ docker<span class="w"> </span>images
 <tr>
 <td><code>cancel_job</code></td>
 <td>Stops a submitted job; its config file stays</td>
+</tr>
+<tr>
+<td><code>list_jobs</code></td>
+<td>Lists your newest jobs with their IDs and states; <code>limit</code> defaults to 50, at most 200</td>
+</tr>
+<tr>
+<td><code>job_logs</code></td>
+<td>Shows the end of a job's log: <code>lines</code> defaults to 200 (at most 2000), <code>max_chars</code> to 20000 (at most 50000); <code>contains</code> keeps only lines with that text (case-sensitive, at most 200 characters)</td>
+</tr>
+<tr>
+<td><code>job_gpu_summary</code></td>
+<td>Shows a job's GPU usage summary; answers 404 until samples exist</td>
+</tr>
+<tr>
+<td><code>ray_list_jobs</code></td>
+<td>Lists the jobs in your own Ray session in that project; the session must already be running, the tool never starts one</td>
+</tr>
+<tr>
+<td><code>ray_get_job</code></td>
+<td>Shows one Ray job's status and times from your own Ray session, same Ray session rule</td>
+</tr>
+<tr>
+<td><code>ray_job_logs</code></td>
+<td>Shows the end of a Ray job's log, same limits and <code>contains</code> as <code>job_logs</code>, same Ray session rule</td>
+</tr>
+<tr>
+<td><code>project_quota</code></td>
+<td>Shows your GPU, CPU and memory use in the project against its plan, and the project's GPU-hours this period against the limit</td>
+</tr>
+<tr>
+<td><code>list_builds</code></td>
+<td>Lists a project's image builds with status and the <code>job_name</code> that <code>build_log</code> takes</td>
+</tr>
+<tr>
+<td><code>build_log</code></td>
+<td>Shows the end of an image build's log, same limits and <code>contains</code> as <code>job_logs</code></td>
 </tr>
 </tbody>
 </table>

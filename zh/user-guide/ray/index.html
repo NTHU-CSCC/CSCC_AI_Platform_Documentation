@@ -1777,17 +1777,6 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#all-gpus-at-once" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        所有 GPU 一起拿
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#find-your-queue-name" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2262,17 +2251,6 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#all-gpus-at-once" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        所有 GPU 一起拿
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#find-your-queue-name" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2474,26 +2452,11 @@
 <td>每個 worker 的 CPU 核心數，整數，1 到 32。資料載入跟不上、GPU 常在等時調高</td>
 <td><code>4</code></td>
 </tr>
-<tr>
-<td><code>X-CSCC-Gang</code></td>
-<td>設成 <code>true</code> 時，工作階段的 GPU 要嘛一次全部拿到，要嘛一張都不拿（<a href="#all-gpus-at-once">所有 GPU 一起拿</a>）</td>
-<td><code>false</code></td>
-</tr>
 </tbody>
 </table>
 <p>設定的記憶體是 head 或單一 worker 最多能用的量。其中約一半（設定值除以 1.9）是保留的實體記憶體，超過的部分會用到 swap，速度較慢。head 和所有 worker 都會計入專案與你個人的記憶體和 CPU 配額。</p>
 <p>Ray 會把 <code>OMP_NUM_THREADS</code> 設成 task 的 <code>num_cpus</code>，沒設就是 1，PyTorch 和 NumPy 的運算只會用一條執行緒。worker 核心調多了，task 也要用 <code>num_cpus</code> 要對應的數量，例如 <code>X-CSCC-Worker-CPU</code> 至少 <code>8</code> 時用 <code>@ray.remote(num_gpus=1, num_cpus=8)</code>，並調高 data loader 的 <code>num_workers</code>。task 要的核心比 worker 多，就永遠不會開始。head 只跑你的進入點腳本，不跑 Ray task。</p>
-<p>工作需要所有 GPU 同時到齊時，請看<a href="../../use-cases/ray-placement-group-gang/">等所有 GPU 到齊再開始 Ray 工作</a>。</p>
-<h3 id="all-gpus-at-once">所有 GPU 一起拿<a class="headerlink" href="#all-gpus-at-once" title="Permanent link">&para;</a></h3>
-<p>設定 <code>X-CSCC-Gang: true</code> 時：</p>
-<ul>
-<li>工作階段會一次啟動 <code>X-CSCC-GPUs</code> 個 worker。只要其中有一張 GPU 還在忙，就一個 worker 都不啟動，也不算 GPU 時數。</li>
-<li>叢集的空閒 GPU 不夠每個 worker 一張時，平台連 head 帶 worker 都不建立，所以工作階段在等其餘 GPU 時不會先佔著一部分。Ray client 會收到「稍後重試」。大約 2.6 小時後還是放不下，工作階段就會失敗。</li>
-<li>所有 worker 都拿到 GPU 後才開始算 GPU 時數。之後 worker 會留到工作階段結束，一直算 GPU 時數，沒有工作在跑也一樣。用完請在 <strong>Ray</strong> 分頁選 <strong>結束工作階段</strong>。</li>
-<li>配額不夠給你要的全部 GPU 時，提交會直接失敗，不會改給比較少張。</li>
-<li>請選沒有 <em>(Preemptible)</em> 的佇列：只要一個 worker 被停掉，整個工作就會中斷。</li>
-</ul>
-<p>這和 config file 的<a href="../projects/#start-all-gpus-together">所有 GPU 一起開始</a>是同一種全有或全無的啟動方式。</p>
+<p><code>X-CSCC-Gang: true</code>（所有 GPU 一次拿到或一張都不拿）目前關閉，帶這個 header 會回 <code>400</code>。工作需要所有 GPU 同時到齊時，請看<a href="../../use-cases/ray-placement-group-gang/">等所有 GPU 到齊再開始 Ray 工作</a>。</p>
 <h3 id="find-your-queue-name">查佇列名稱<a class="headerlink" href="#find-your-queue-name" title="Permanent link">&para;</a></h3>
 <p><code>X-CSCC-Queue</code> 要填佇列的名稱，例如 <code>rtx5090-queue</code>，不是畫面上的 <strong>RTX 5090 Queue</strong>。沒有開著的工作階段時，<strong>Ray</strong> 分頁會列出 Ray 能用的佇列，每個名稱旁都有複製按鈕。建立工作區和部署時的佇列選單，也會在每個佇列底下顯示名稱。工作不能中途被停掉的話，就選沒有 <em>(Preemptible)</em> 的佇列。</p>
 <h2 id="_1">什麼會計入配額<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
@@ -2502,7 +2465,7 @@
 <li><strong>GPU 時數</strong> 只算執行中的 worker。叢集結束後 GPU 就釋放。</li>
 <li>同一個專案裡，你同時最多持有 10 個 GPU claim，所以一個叢集最多 10 個 GPU worker。你在 <strong>GPU Claims</strong> 分頁建立的 claim，只要還在就佔掉一個名額，沒有工作在用也一樣。</li>
 </ul>
-<p>沒有設 <code>X-CSCC-Gang</code> 時，可用的 GPU 比你要的少，叢集的上限會降到放得下的數量。連一張都放不下，提交才會失敗，不會建立任何東西；請換佇列或稍後再試。如果放不下是因為 <strong>GPU Claims</strong> 分頁裡沒在用的 claim，提交會失敗，訊息會列出它們的名稱：刪掉不需要的，或調低 <code>X-CSCC-GPUs</code>。</p>
+<p>可用的 GPU 比你要的少，叢集的上限會降到放得下的數量。連一張都放不下，提交才會失敗，不會建立任何東西；請換佇列或稍後再試。如果放不下是因為 <strong>GPU Claims</strong> 分頁裡沒在用的 claim，提交會失敗，訊息會列出它們的名稱：刪掉不需要的，或調低 <code>X-CSCC-GPUs</code>。</p>
 <h2 id="_2">第一次提交與叢集結束<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>第一次提交要啟動新叢集，約 30–60 秒，指令最多等 2 分鐘。還沒就緒會回 <code>503</code>，再執行一次即可。之後的工作會馬上開始。</p>
 <p>出現以下任一情況，平台就會移除叢集：</p>
