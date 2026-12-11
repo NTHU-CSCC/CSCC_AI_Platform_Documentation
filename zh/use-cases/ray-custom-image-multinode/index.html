@@ -2428,17 +2428,11 @@
 <p>在空資料夾裡存成 <code>Dockerfile</code>：</p>
 <div class="highlight"><pre><span></span><code><span class="k">FROM</span><span class="w"> </span><span class="s">rayproject/ray:2.58.0-py311-gpu</span>
 
-<span class="k">USER</span><span class="w"> </span><span class="s">root</span>
-<span class="k">RUN</span><span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span>-y<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>--no-install-recommends<span class="w"> </span>ibverbs-providers<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/lib/apt/lists/*
-
 <span class="k">USER</span><span class="w"> </span><span class="s">ray</span>
 <span class="k">RUN</span><span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--no-cache-dir<span class="w"> </span><span class="s2">"vllm==0.11.2"</span><span class="w"> </span><span class="s2">"ray[default]==2.58.0"</span>
 </code></pre></div>
 <p>① Ray 一定要是 2.58.0，跟平台的 Ray 工作階段同一版。
-② 最後要切回 <code>USER ray</code>。worker 以 UID 1000 執行，在這個基底映像裡就是 <code>ray</code>。
-③ 有 <code>ibverbs-providers</code>，管理員幫專案開啟 <a href="../../user-guide/ray/#rdma-between-workers">RDMA 網路</a>後，NCCL 就能直接用；沒有的話 NCCL 只會走 TCP。</p>
+② 保持 <code>USER ray</code>。worker 以 UID 1000 執行，在這個基底映像裡就是 <code>ray</code>。</p>
 <p>建置失敗時：</p>
 <table>
 <thead>
@@ -2596,7 +2590,7 @@ NCCL INFO Channel 00/0 : 0[0] -&gt; 1[0] [receive] via NET/Socket/0
 </ul>
 <h2 id="_4">延伸閱讀<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../../user-guide/ray/">Ray 工作</a>：標頭、配額、錯誤、RDMA 網路</li>
+<li><a href="../../user-guide/ray/">Ray 工作</a>：標頭、配額、錯誤</li>
 <li><a href="../cli-build-image/">從筆電建置映像</a></li>
 <li><a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html">NCCL 環境變數</a></li>
 <li><a href="https://docs.vllm.ai/en/latest/serving/data_parallel_deployment.html">vLLM data parallel 部署</a></li>

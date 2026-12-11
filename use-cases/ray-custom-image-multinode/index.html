@@ -2428,17 +2428,11 @@
 <p>Save this as <code>Dockerfile</code> in an empty folder:</p>
 <div class="highlight"><pre><span></span><code><span class="k">FROM</span><span class="w"> </span><span class="s">rayproject/ray:2.58.0-py311-gpu</span>
 
-<span class="k">USER</span><span class="w"> </span><span class="s">root</span>
-<span class="k">RUN</span><span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span>-y<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>--no-install-recommends<span class="w"> </span>ibverbs-providers<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
-<span class="w">    </span>rm<span class="w"> </span>-rf<span class="w"> </span>/var/lib/apt/lists/*
-
 <span class="k">USER</span><span class="w"> </span><span class="s">ray</span>
 <span class="k">RUN</span><span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--no-cache-dir<span class="w"> </span><span class="s2">"vllm==0.11.2"</span><span class="w"> </span><span class="s2">"ray[default]==2.58.0"</span>
 </code></pre></div>
 <p>① The Ray version must be 2.58.0, the same as the platform's Ray sessions.
-② End as <code>USER ray</code>. Workers run as UID 1000, which is <code>ray</code> in this base image.
-③ <code>ibverbs-providers</code> lets NCCL use the <a href="../../user-guide/ray/#rdma-between-workers">RDMA network</a> when an admin turns it on for your project. Without it NCCL uses TCP.</p>
+② Keep <code>USER ray</code>. Workers run as UID 1000, which is <code>ray</code> in this base image.</p>
 <p>If the build fails:</p>
 <table>
 <thead>
@@ -2596,7 +2590,7 @@ NCCL INFO Channel 00/0 : 0[0] -&gt; 1[0] [receive] via NET/Socket/0
 </ul>
 <h2 id="resources">Resources<a class="headerlink" href="#resources" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../../user-guide/ray/">Ray jobs</a>: headers, quotas, errors, the RDMA network</li>
+<li><a href="../../user-guide/ray/">Ray jobs</a>: headers, quotas, errors</li>
 <li><a href="../cli-build-image/">Build your own image from your laptop</a></li>
 <li><a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html">NCCL environment variables</a></li>
 <li><a href="https://docs.vllm.ai/en/latest/serving/data_parallel_deployment.html">vLLM data parallel deployment</a></li>

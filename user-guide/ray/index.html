@@ -1859,17 +1859,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#rdma-between-workers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RDMA between workers
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2344,17 +2333,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#rdma-between-workers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        RDMA between workers
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#errors" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2534,9 +2512,6 @@
 <li><code>runtime_env</code> downloads (pip, conda, git) need the project's external network access. Without it, put the packages in the image or install them from your storage.</li>
 </ul>
 <p>For a complete run, see <a href="../../use-cases/ray-gpu-sweep/">Use case: sweep hyperparameters across GPUs</a>.</p>
-<h2 id="rdma-between-workers">RDMA between workers<a class="headerlink" href="#rdma-between-workers" title="Permanent link">&para;</a></h2>
-<p>The cluster has no RDMA network deployed, so NCCL between workers uses TCP whatever the project setting. If an RDMA network is deployed and an admin turns it on for your project, every worker gets it and NCCL uses it without settings. To compare with TCP, set <code>NCCL_IB_DISABLE=1</code> in the job's <code>runtime_env</code> <code>env_vars</code>.</p>
-<p>Your image needs the <code>ibverbs-providers</code> package; without it NCCL silently falls back to TCP. Check the NCCL log (<code>NCCL_DEBUG=INFO</code>) for <code>NET/IB</code>.</p>
 <h2 id="errors">Errors<a class="headerlink" href="#errors" title="Permanent link">&para;</a></h2>
 <table>
 <thead>

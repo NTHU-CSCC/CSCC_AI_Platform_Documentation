@@ -1859,17 +1859,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#rdma-between-workers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        worker 之間的 RDMA
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2344,17 +2333,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#rdma-between-workers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        worker 之間的 RDMA
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2534,9 +2512,6 @@
 <li><code>runtime_env</code> 的下載（pip、conda、git）需要專案開啟對外網路。沒開的話，就把套件裝進映像，或從自己的儲存空間安裝。</li>
 </ul>
 <p>完整範例見<a href="../../use-cases/ray-gpu-sweep/">使用案例：用 Ray 在多張 GPU 上搜尋參數</a>。</p>
-<h2 id="rdma-between-workers">worker 之間的 RDMA<a class="headerlink" href="#rdma-between-workers" title="Permanent link">&para;</a></h2>
-<p>叢集目前沒有部署 RDMA 網路，worker 之間的 NCCL 一律走 TCP，不論專案怎麼設定。若之後部署了 RDMA 網路，且管理員為你的專案開啟，專案裡每個 worker 都會接上它，NCCL 不用設定就會使用。要和 TCP 比較，在工作的 <code>runtime_env</code> <code>env_vars</code> 設 <code>NCCL_IB_DISABLE=1</code>。</p>
-<p>你的映像需要 <code>ibverbs-providers</code> 套件，沒有的話 NCCL 會悄悄退回 TCP。用 <code>NCCL_DEBUG=INFO</code> 看 NCCL 日誌有沒有 <code>NET/IB</code>。</p>
 <h2 id="_5">錯誤<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
