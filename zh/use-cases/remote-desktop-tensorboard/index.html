@@ -2424,7 +2424,7 @@
 <span class="w">  </span><span class="nt">gpuPercentage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">25</span>
 <span class="w">  </span><span class="nt">bitrateProfile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">economy</span>
 </code></pre></div>
-<p>① <code>RemoteDesktopPolicy</code> 這一段，就是在 <strong>Resource Wizard</strong> 打開 container 下方的 <strong>Remote Desktop</strong> 開關後它寫進去的內容：選 GPU 型號、一張卡的 25%，以及 <strong>Economy</strong> 畫質（1600×900、30 fps）。
+<p>① <code>RemoteDesktopPolicy</code> 這一段，就是在 <strong>Resource Wizard</strong> 打開 container 下方的 <strong>Remote Desktop</strong> 開關後它寫進去的內容：選 GPU 型號、一張卡的 25%，以及 <strong>省流量</strong> 畫質（1600×900、30 fps）。
 ② container 本身不要求 GPU，GPU 由桌面欄位處理。
 ③ 指令先等桌面的 X display 就緒，再開終端機和繪圖視窗，最後讓 container 持續執行。少了 <code>sleep infinity</code>，一關掉繪圖視窗，桌面就跟著結束。</p>
 <h2 id="step-3-deploy-and-connect">步驟 3：deploy 並連線<a class="headerlink" href="#step-3-deploy-and-connect" title="Permanent link">&para;</a></h2>
@@ -2438,7 +2438,7 @@
 <p>你在瀏覽器裡、資料旁邊，用四分之一張 GPU 打開了自己的 image。換成別的工具：</p>
 <ul>
 <li>把指令換成你的圖形介面程式，並在 build image 時就裝好，桌面裡沒辦法 <code>apt-get install</code>。</li>
-<li>3D 這類比較吃 GPU 的應用選 <strong>50% GPU</strong> 以上。在校內選 <strong>Default</strong> 畫面較清楚，選 <strong>High motion</strong> 動作較順。</li>
+<li>3D 這類比較吃 GPU 的應用選 <strong>50% GPU</strong> 以上。在校內選 <strong>預設</strong> 畫面較清楚，選 <strong>高動態畫面</strong> 動作較順。</li>
 <li>把 <code>{{userVolume}}</code> 換成群組儲存空間，就能看實驗室共用的結果。</li>
 </ul>
 <h2 id="_4">延伸閱讀<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>

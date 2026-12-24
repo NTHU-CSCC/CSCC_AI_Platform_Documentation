@@ -2544,7 +2544,7 @@
 <p>Claim 有兩種：</p>
 <ul>
 <li><strong>Inline claim</strong>：啟動 workspace 時自動建立，隨 workspace 一起消失。</li>
-<li><strong>專案 GPU claim</strong>：在專案的 <em>GPU Claims</em> 分頁建立，可以在多次 deploy 重複使用。建立當下就會佔用 GPU quota，但只有 job 在用它的時候才累計 GPU 時數。</li>
+<li><strong>專案 GPU claim</strong>：在專案的 <em>GPU Claim</em> 分頁建立，可以在多次 deploy 重複使用。建立當下就會佔用 GPU quota，但只有 job 在用它的時候才累計 GPU 時數。</li>
 </ul>
 <p>專案 config file 用 <strong>claim slot</strong>（例如 <code>train-a</code>）指向專案 GPU claim。Slot 名稱只是 label，實際用哪個 claim，在 deploy 對話框選。Deployment 的所有 replica 共用同一個 claim，只算一次。只有部分 replica 需要 GPU 時，拆成多個 Deployment。</p>
 <hr />

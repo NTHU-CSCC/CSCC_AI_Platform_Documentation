@@ -2469,9 +2469,9 @@
 <ul>
 <li><strong>Cluster 開著的期間</strong>，你要的 GPU 會從專案的 GPU quota 和你個人的 GPU 上限扣掉，別人不能用。</li>
 <li><strong>GPU 時數</strong> 只算執行中的 worker。Cluster 結束後 GPU 就釋放。</li>
-<li>同一個專案裡，你同時最多持有 10 個 GPU claim，所以一個 cluster 最多 10 個 GPU worker。你在 <strong>GPU Claims</strong> 分頁建立的 claim，只要還在就佔掉一個名額，沒有 job 在用也一樣。</li>
+<li>同一個專案裡，你同時最多持有 10 個 GPU claim，所以一個 cluster 最多 10 個 GPU worker。你在 <strong>GPU Claim</strong> 分頁建立的 claim，只要還在就佔掉一個名額，沒有 job 在用也一樣。</li>
 </ul>
-<p>可用的 GPU 比你要的少，cluster 的上限會降到放得下的數量。連一張都放不下，送出才會失敗，不會建立任何東西；請換 queue 或稍後再試。如果放不下是因為 <strong>GPU Claims</strong> 分頁裡沒在用的 claim，送出會失敗，訊息會列出它們的名稱：刪掉不需要的，或調低 <code>X-CSCC-GPUs</code>。</p>
+<p>可用的 GPU 比你要的少，cluster 的上限會降到放得下的數量。連一張都放不下，送出才會失敗，不會建立任何東西；請換 queue 或稍後再試。如果放不下是因為 <strong>GPU Claim</strong> 分頁裡沒在用的 claim，送出會失敗，訊息會列出它們的名稱：刪掉不需要的，或調低 <code>X-CSCC-GPUs</code>。</p>
 <h2 id="cluster">第一次送出與 cluster 結束<a class="headerlink" href="#cluster" title="Permanent link">&para;</a></h2>
 <p>第一次送出要啟動新 cluster，約 30–60 秒，指令最多等 2 分鐘。還沒就緒會回 <code>503</code>，再執行一次即可。之後的 job 會馬上開始。</p>
 <p>出現以下任一情況，平台就會移除 cluster：</p>
@@ -2535,7 +2535,7 @@
 </tr>
 <tr>
 <td><code>409</code> 或 <code>422</code></td>
-<td>要求違反 quota 或規則：連一張 GPU 都放不下、<code>X-CSCC-Image</code> 來自其他專案或未通過 image 掃描、用了 plan 不允許的 queue 或 GPU 型號、選了 burst queue，或超過 10 個 GPU claim（包含 <strong>GPU Claims</strong> 分頁裡沒在用的 claim，訊息會列出名稱）。Plan 和 queue 允許多種 GPU 型號時，要加 <code>X-CSCC-GPU-Model</code>。訊息會說明是哪一項。</td>
+<td>要求違反 quota 或規則：連一張 GPU 都放不下、<code>X-CSCC-Image</code> 來自其他專案或未通過 image 掃描、用了 plan 不允許的 queue 或 GPU 型號、選了 burst queue，或超過 10 個 GPU claim（包含 <strong>GPU Claim</strong> 分頁裡沒在用的 claim，訊息會列出名稱）。Plan 和 queue 允許多種 GPU 型號時，要加 <code>X-CSCC-GPU-Model</code>。訊息會說明是哪一項。</td>
 </tr>
 <tr>
 <td><code>422</code> 加原因</td>
