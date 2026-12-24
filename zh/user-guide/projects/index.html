@@ -1823,12 +1823,12 @@
   <a href="#plan" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Plan 的開放時段倒數
+        Plan 的開放時段
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Plan 的開放時段倒數">
+    <nav class="md-nav" aria-label="Plan 的開放時段">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2553,12 +2553,12 @@
   <a href="#plan" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Plan 的開放時段倒數
+        Plan 的開放時段
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Plan 的開放時段倒數">
+    <nav class="md-nav" aria-label="Plan 的開放時段">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3018,15 +3018,17 @@
 <p>專案成員可以建立自己的 claim。專案管理者還能看到並刪除其他成員建的 claim。</p>
 </div>
 <hr />
-<h2 id="plan">Plan 的開放時段倒數<a class="headerlink" href="#plan" title="Permanent link">&para;</a></h2>
-<p><strong>Plan</strong> 分頁用台灣時間（UTC+8）分開顯示排程和優先時段的倒數。能不能啟動 job，一律看 <strong>排程時段</strong>。兩種時段怎麼運作，見<a href="../concepts/#plan-window">plan 的開放時段</a>。</p>
+<h2 id="plan">Plan 的開放時段<a class="headerlink" href="#plan" title="Permanent link">&para;</a></h2>
+<p><strong>Plan</strong> 分頁用時間軸顯示這週的開放時段，時間是台灣時間（UTC+8），和<a href="../home-dashboard/#my-project-schedule">首頁</a>的時間軸一樣，下面是 plan 的 GPU、CPU 和 memory 上限。能不能啟動 job，一律看 <strong>排程時段</strong>。兩種時段怎麼運作，見<a href="../concepts/#plan-window">plan 的開放時段</a>。</p>
+<p>時間軸上方的文字是目前狀態：</p>
 <ul>
-<li><em>時段將於以下時間關閉 HH:MM:SS</em> 是你還剩多少時間。</li>
-<li><em>時段將於以下時間開啟 HH:MM:SS</em> 是多久後又能啟動 job。</li>
-<li><em>永遠啟用</em> 表示沒有每週排程限制。</li>
+<li>「排程時段開放中，週五 21:00 結束（還有 3 小時 12 分）」：在那之前都能啟動 job。</li>
+<li>「排程時段未開放，下次週一 09:00 開始（還有 1 天 3 小時）」：到時候才能再啟動 job。</li>
+<li>「排程時段已過期」：plan 已經到期，請管理員給你新的 plan。</li>
 </ul>
+<p>沒有每週排程限制的 plan 只會顯示「24 小時開放」。</p>
 <p>排程快關閉時，deploy 對話框會提醒你。關閉後不能送出新的 deployment，換 queue 也沒用。已經在跑的 job 依 plan 的停止 policy 處理。</p>
-<p>Plan 有 <strong>Burst 時段</strong> 的話，會另外顯示優先時段什麼時候結束或下次開始，例如「優先時段開放中，週五 22:00 結束（還有 3 小時 12 分）」，以及本週的優先時段。兩者都只算和排程時段重疊的部分，優先 queue 也只在重疊的時間裡和一般 queue 一起出現。Burst 結束不會停掉已在跑的 job，也不會關閉排程。還在優先 queue 上的 deployment 怎麼處理，見<a href="../concepts/#plan-window">plan 的開放時段</a>。Deploy 對話框開著時如果時段變了，queue 選項會自動更新：還能選的會保留，過期的驗證結果會清掉。</p>
+<p>Plan 有 <strong>Burst 時段</strong> 的話，會另外顯示優先時段什麼時候結束或下次開始，例如「優先時段開放中，週五 22:00 結束（還有 3 小時 12 分）」。時間軸上的深藍色就是本週的優先時段。兩者都只算和排程時段重疊的部分，優先 queue 也只在重疊的時間裡和一般 queue 一起出現。Burst 結束不會停掉已在跑的 job，也不會關閉排程。還在優先 queue 上的 deployment 怎麼處理，見<a href="../concepts/#plan-window">plan 的開放時段</a>。Deploy 對話框開著時如果時段變了，queue 選項會自動更新：還能選的會保留，過期的驗證結果會清掉。</p>
 <p>管理員可以替 queue 設執行時間上限。你選的 queue 有上限的話，workload 到時間就會自動停止，通知鈴鐺會收到「已達執行時間上限」。config file 裡不能提高或關掉這個上限。專案的 <strong>Job 執行時間上限</strong>也一樣，兩者取較短的。有上限時，<strong>資源</strong> 分頁會在 workload 下方顯示「剩餘 hh<img alt="🇲🇲" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f2-1f1f2.svg" title=":mm:" />ss」，從第一個 pod 開始執行時算起；同一個 workload 的所有 pod 會一起停止。</p>
 <p>Plan 有 GPU 時數額度的話，<strong>總覽</strong> 分頁會多一條 <strong>GPU 時數</strong> 長條，顯示本期用量和額度。旁邊有重設週期（每月、每週或每 N 小時，由管理員設定）和下次重設時間（UTC+8）。額度用完後，要等重設才能啟動新的 GPU job 和 workspace，執行中的不受影響。</p>
 <h3 id="image_1">專案可以執行的 image<a class="headerlink" href="#image_1" title="Permanent link">&para;</a></h3>

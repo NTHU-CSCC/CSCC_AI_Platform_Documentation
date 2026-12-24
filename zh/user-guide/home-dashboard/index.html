@@ -1537,7 +1537,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#my-project-schedule" class="md-nav__link">
     <span class="md-ellipsis">
       
         我的專案時段
@@ -1570,7 +1570,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         常見問題
@@ -2156,7 +2156,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#my-project-schedule" class="md-nav__link">
     <span class="md-ellipsis">
       
         我的專案時段
@@ -2189,7 +2189,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         常見問題
@@ -2223,7 +2223,7 @@
 <p>首頁回答三件事：什麼時候能用 GPU、現在有沒有空閒的 GPU、你有哪些 job 在跑或在等。</p>
 <p><strong>適用對象：</strong> 所有登入的使用者。</p>
 <p><img alt="首頁" src="../../../assets/screenshots/home-dashboard-overview.png" />
-<em>圖 1：首頁，包含一週時段表、可用的 GPU 和我的 GPU job。</em></p>
+<em>圖 1：首頁，包含一週的時間軸、可用的 GPU 和我的 GPU job。</em></p>
 <table>
 <thead>
 <tr>
@@ -2235,7 +2235,7 @@
 <tbody>
 <tr>
 <td><strong>我的專案時段</strong></td>
-<td>每個專案一週的排程時段和優先時段，像行事曆一樣排開</td>
+<td>每個專案的 plan 這週什麼時候開放，以及優先時段</td>
 <td>每 10 秒</td>
 </tr>
 <tr>
@@ -2251,15 +2251,15 @@
 </tbody>
 </table>
 <hr />
-<h2 id="_2">我的專案時段<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p>每個有 plan 的專案各有一個分頁，裡面是一週的時段表：每一列是一天（週一到週日），每一格是一小時，時間一律是台灣時間（UTC+8）。</p>
+<h2 id="my-project-schedule">我的專案時段<a class="headerlink" href="#my-project-schedule" title="Permanent link">&para;</a></h2>
+<p>卡片一次顯示一個專案，用分頁切換；專案有六個以上時，改成可以搜尋的選單。點 <strong>開啟專案</strong> 會進入專案頁面。時段相同的日子合併成一列，每一列從 0 點到 24 點，旁邊直接寫出時間，一律是台灣時間（UTC+8）。</p>
 <ul>
 <li><strong>淺藍色</strong>：排程時段，可以啟動 job。</li>
-<li><strong>深藍色加圓點</strong>：優先時段，可以選優先 queue。優先時段只在排程時段內生效。</li>
-<li><strong>黑框</strong>：現在這一小時。今天那一列會反白。</li>
+<li><strong>深藍色</strong>：優先時段，可以選優先 queue。優先時段只在排程時段內生效。深色模式下兩種藍色對調。</li>
+<li>標示 <strong>今天</strong> 的那一列，<strong>細線</strong> 是現在的時間。</li>
 </ul>
-<p>時段表上方會顯示目前狀態，例如「優先時段未開放，下次週日 22:00 開始（還有 1 天 3 小時）」。手機上時段表可以左右滑動，打開時會先捲到現在的時間。</p>
-<p>優先時段結束時，還在優先 queue 上的 job 會移到一般 queue；plan 沒有同型號 GPU 的一般 queue 時，job 會停止。細節見<a href="../concepts/#plan-window">plan 的開放時段</a>。專案的 <strong>Plan</strong> 分頁用的是同一張時段表。</p>
+<p>時間軸上方的文字是目前狀態，例如「排程時段開放中，週五 21:00 結束（還有 3 小時 12 分）」；plan 有優先時段的話，下面會多一行優先時段的狀態。全天開放又沒有優先時段的 plan，只會顯示「24 小時開放」。</p>
+<p>優先時段結束時，還在優先 queue 上的 job 會移到一般 queue；plan 沒有同型號 GPU 的一般 queue 時，job 會停止。細節見<a href="../concepts/#plan-window">plan 的開放時段</a>。專案的 <strong>Plan</strong> 分頁也有同一條時間軸。</p>
 <hr />
 <h2 id="gpu">你目前可用的 GPU<a class="headerlink" href="#gpu" title="Permanent link">&para;</a></h2>
 <p>大數字是你的 plan 能用、而且現在整張空著的卡數，後面是你能用的總卡數。</p>
@@ -2306,7 +2306,7 @@
 <p>等待中的 job 會顯示 queue、GPU 數量、排第幾位（「第 3 位（共 8 位）」）和已經等了多久。</p>
 <p>這張卡片只能看不能操作。Workspace 到 <a href="../workspaces/">Workspace</a> 頁面管理，deployment 到專案的 <strong>資源</strong> 分頁管理。</p>
 <hr />
-<h2 id="_3">常見問題<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_2">常見問題<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <details class="question">
 <summary>為什麼 <strong>你目前可用的 GPU</strong> 顯示 0？</summary>
 <p>符合條件的 GPU 或 SM share 都被用掉了。有 workspace 停掉後，大約一分鐘內 GPU 就會空出來。</p>

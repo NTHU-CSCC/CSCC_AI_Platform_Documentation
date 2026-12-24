@@ -2389,13 +2389,13 @@
 <hr />
 <h2 id="storage-page">Storage page<a class="headerlink" href="#storage-page" title="Permanent link">&para;</a></h2>
 <p><img alt="Storage list page" src="../../assets/screenshots/storage-list.png" />
-<em>Figure 1: The Storage page with the My Storage and Group Storage tabs.</em></p>
+<em>Figure 1: The Storage page, Group Storage tab.</em></p>
 <ul>
 <li><strong>My Storage</strong> — your volume as a card with the file browser status (<strong>Stopped</strong>, <strong>Starting</strong>, <strong>Running</strong>, <strong>Stopping</strong>, <strong>Error</strong>), a usage bar and the file browser buttons.</li>
-<li><strong>Group Storage</strong> — your groups' volumes in a table: name (with its group underneath; hover for the created date), status (<strong>Active</strong> is ready to mount, <strong>Terminating</strong> is being removed, <strong>Missing</strong> means the platform can't find it; the file browser's state shows below unless it is stopped), usage against capacity (for example <code>12 / 50 Gi</code>; just the size until usage is measured), your permission, and action icons. The action icons stay at the right edge even when a narrow screen makes the table scroll.</li>
+<li><strong>Group Storage</strong> — your groups' volumes, one row each: the name with its group underneath (hover for the created date), usage against capacity (for example <code>12 / 50 Gi</code>; just the size until usage is measured), your access (<strong>Read</strong>, <strong>Write</strong> or <strong>None</strong>), and the actions. A status next to the name means the volume is not ready: <strong>Terminating</strong> is being removed, <strong>Missing</strong> means the platform can't find it. With six or more volumes you can also search and filter by group.</li>
 </ul>
 <p>Stopping a workspace doesn't unmount a group volume; it is released only when an admin removes it from the project or deletes it.</p>
-<p>If the file browser shows <strong>Error</strong>, click <strong>Start FileBrowser</strong> (for a group volume, the icon in <strong>Actions</strong>) to restart it. Your files are not affected.</p>
+<p>If the file browser shows <strong>Error</strong>, click <strong>Start FileBrowser</strong> (for a group volume, the button in its row) to restart it. Your files are not affected.</p>
 <h3 id="usage-bar">Usage bar<a class="headerlink" href="#usage-bar" title="Permanent link">&para;</a></h3>
 <p>The bar reads <code>used / total Gi</code> with a percentage. It turns amber at 70% and red at 90%.</p>
 <p><strong>Capacity</strong> is the space you were given; <strong>Usage</strong> is what you have written. A dash (<code>—</code>) means not measured yet, not empty. Numbers refresh every few minutes.</p>
@@ -2419,7 +2419,7 @@
 <li>Click <strong>Open FileBrowser</strong>. It opens in a new tab.</li>
 <li>When you're done, click <strong>Stop FileBrowser</strong>.</li>
 </ol>
-<p>For a group volume, use the <strong>Actions</strong> icons: <strong>Start FileBrowser</strong>, <strong>Browse</strong>, <strong>Stop FileBrowser</strong>. They are hidden if your permission is <strong>None</strong>.</p>
+<p>For a group volume, use the buttons in its row: <strong>Start FileBrowser</strong>, then <strong>Browse Files</strong>, and the stop icon when you're done. They are hidden if your access is <strong>None</strong>.</p>
 <p><img alt="Storage file browser" src="../../assets/screenshots/storage-browser.png" />
 <em>Figure 2: The file browser, with upload, download and delete.</em></p>
 <p>The file browser opens folders, uploads, downloads, creates folders and deletes. Deleting is immediate.</p>
@@ -2460,7 +2460,7 @@
 </tbody>
 </table>
 <p><strong>None</strong> set by a group admin beats anything the project or group would give you; clear it and your normal permission returns. Ask your group admin to change permissions; they can bulk-edit on the group's Storage tab (see <a href="../groups/">Groups</a>).</p>
-<p>Only group managers and admins can open the permissions page; for everyone else the <strong>Permissions</strong> icon returns to the Storage page.</p>
+<p>Only group managers and admins see <strong>Manage access</strong> and can open the permissions page.</p>
 <p>Your permission applies to everything you run. Without permission, a job or deployment can't mount the volume even if its YAML names it, and a volume not attached to the project can't be mounted from it at all.</p>
 <p><strong>Read-only means read-only.</strong> With <strong>Read</strong>, the volume is mounted read-only in every workspace, job and deployment; <code>readOnly: false</code> in your YAML is reset. Project and group managers are no exception.</p>
 <p>Separately, jobs and deployments you start from a config file mount group volumes read-only for ordinary project members even with <strong>Write</strong>; project and group managers skip that rule, but not their own <strong>Read</strong>.</p>

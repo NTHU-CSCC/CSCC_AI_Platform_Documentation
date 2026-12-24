@@ -2223,7 +2223,7 @@
 <p>The Home dashboard answers three questions: when you can use GPUs, whether a GPU is free right now, and what you have running or waiting.</p>
 <p><strong>Who can use it:</strong> all signed-in users.</p>
 <p><img alt="Home dashboard" src="../../assets/screenshots/home-dashboard-overview.png" />
-<em>Figure 1: Home dashboard with the week grid, usable GPUs, and My GPU jobs.</em></p>
+<em>Figure 1: Home dashboard with the week timeline, usable GPUs, and My GPU jobs.</em></p>
 <table>
 <thead>
 <tr>
@@ -2235,7 +2235,7 @@
 <tbody>
 <tr>
 <td><strong>My project schedule</strong></td>
-<td>Each project's week of schedule and priority hours, laid out like a calendar</td>
+<td>When each project's plan is open this week, and its priority hours</td>
 <td>Every 10 seconds</td>
 </tr>
 <tr>
@@ -2252,14 +2252,14 @@
 </table>
 <hr />
 <h2 id="my-project-schedule">My project schedule<a class="headerlink" href="#my-project-schedule" title="Permanent link">&para;</a></h2>
-<p>Each project with a plan gets a tab with a week grid: one row per day (Monday to Sunday), one cell per hour, in Taiwan time (UTC+8).</p>
+<p>The card shows one project at a time: pick it by tab, or from a searchable list when you have six or more. <strong>Open project</strong> goes to its page. Days with the same hours share one row, each row shows midnight to midnight in Taiwan time (UTC+8), and the hours are written beside it.</p>
 <ul>
 <li><strong>Light blue</strong>: schedule window, when you can start work.</li>
-<li><strong>Dark blue with a dot</strong>: priority window, when priority queues are open. It only counts inside the schedule window.</li>
-<li><strong>Black outline</strong>: the current hour. Today's row is highlighted.</li>
+<li><strong>Dark blue</strong>: priority window, when priority queues are open. It only counts inside the schedule window. In dark mode the two blues swap.</li>
+<li><strong>Thin line</strong> in the row marked <strong>Today</strong>: the current time.</li>
 </ul>
-<p>A line above the grid gives the current state, for example <em>Priority window closed, next opens Sun 22:00 (1d 3h left)</em>. On a phone the grid scrolls sideways and opens at the current hour.</p>
-<p>When a priority window ends, running work on a priority queue moves to a normal queue, or stops if the plan has no normal queue for that GPU model. See <a href="../concepts/#plan-window">Plan window</a>. The project's <strong>Plan</strong> tab uses the same grid.</p>
+<p>The text above the timeline gives the current state, for example <em>Schedule window open, ends Fri 21:00 (3h 12m left)</em>, with a second line for the priority window if the plan has one. A plan that never closes and has no priority window only says <em>Open around the clock</em>.</p>
+<p>When a priority window ends, running work on a priority queue moves to a normal queue, or stops if the plan has no normal queue for that GPU model. See <a href="../concepts/#plan-window">Plan window</a>. The project's <strong>Plan</strong> tab shows the same timeline.</p>
 <hr />
 <h2 id="gpus-you-can-use-now">GPUs you can use now<a class="headerlink" href="#gpus-you-can-use-now" title="Permanent link">&para;</a></h2>
 <p>The large number is how many whole cards your plans allow and are completely free right now, out of all the cards you could use.</p>

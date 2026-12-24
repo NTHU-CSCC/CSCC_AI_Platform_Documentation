@@ -1820,15 +1820,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#plan-window-countdown" class="md-nav__link">
+  <a href="#plan-window" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Plan window countdown
+        Plan window
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Plan window countdown">
+    <nav class="md-nav" aria-label="Plan window">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -2550,15 +2550,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#plan-window-countdown" class="md-nav__link">
+  <a href="#plan-window" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Plan window countdown
+        Plan window
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Plan window countdown">
+    <nav class="md-nav" aria-label="Plan window">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -3017,15 +3017,17 @@
 <p>Project Members can create their own claims. Project Managers can also see and delete other members' claims.</p>
 </div>
 <hr />
-<h2 id="plan-window-countdown">Plan window countdown<a class="headerlink" href="#plan-window-countdown" title="Permanent link">&para;</a></h2>
-<p>The <strong>Plan</strong> tab shows a scheduling and a priority countdown in Taiwan time (UTC+8). <strong>Schedule Window</strong> decides when work can start; see <a href="../concepts/#plan-window">Plan window</a>.</p>
+<h2 id="plan-window">Plan window<a class="headerlink" href="#plan-window" title="Permanent link">&para;</a></h2>
+<p>The <strong>Plan</strong> tab shows this week's hours as a timeline in Taiwan time (UTC+8), the same one as on the <a href="../home-dashboard/#my-project-schedule">Home dashboard</a>, with the plan's GPU, CPU and memory limits below. <strong>Schedule Window</strong> decides when work can start; see <a href="../concepts/#plan-window">Plan window</a>.</p>
+<p>The line above the timeline says what holds now:</p>
 <ul>
-<li><em>Window closes in HH:MM:SS</em> is how much time you have left.</li>
-<li><em>Window opens in HH:MM:SS</em> is when you can start work again.</li>
-<li><em>Always active</em> means no weekly schedule limit.</li>
+<li><em>Schedule window open, ends Fri 21:00 (3h 12m left)</em>: you can start work until then.</li>
+<li><em>Schedule window closed, next opens Mon 09:00 (1d 3h left)</em>: you can start work again then.</li>
+<li><em>Schedule window expired</em>: the plan has ended. Ask an admin for a new one.</li>
 </ul>
+<p>A plan with no weekly limit shows only <em>Open around the clock</em>.</p>
 <p>The deploy dialog warns you before scheduling closes. After that you can't start new deployments on any queue; running workloads follow the plan's stop policy.</p>
-<p>With <strong>Burst Windows</strong>, you also see when the priority window ends or next opens, for example <em>Priority window open, ends Fri 22:00 (3h 12m left)</em>, and this week's priority hours. Both count only where burst overlaps the schedule hours, and priority queues appear only then. When burst closes, scheduling stays open and existing work keeps running; see <a href="../concepts/#plan-window">Plan window</a> for deployments still on a priority queue. If a window changes while the deploy dialog is open, it refreshes the queue choices, keeps your selection if still available, and clears old validation results.</p>
+<p>With <strong>Burst Windows</strong>, you also see when the priority window ends or next opens, for example <em>Priority window open, ends Fri 22:00 (3h 12m left)</em>. The dark blue part of the timeline is this week's priority hours. Both count only where burst overlaps the schedule hours, and priority queues appear only then. When burst closes, scheduling stays open and existing work keeps running; see <a href="../concepts/#plan-window">Plan window</a> for deployments still on a priority queue. If a window changes while the deploy dialog is open, it refreshes the queue choices, keeps your selection if still available, and clears old validation results.</p>
 <p>An admin can set a runtime limit on a queue. If your queue has one, your workload stops after that many seconds and the bell shows <strong>Runtime limit reached</strong>. Your config file can't raise or turn it off. The project's <strong>Max Job Runtime</strong> works the same way, and the shorter of the two applies. While a limit applies, the <strong>Resources</strong> tab shows the time left (<em>hh<img alt="🇲🇲" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@16.0.1/assets/svg/1f1f2-1f1f2.svg" title=":mm:" />ss left</em>) under the workload, counted from when its first pod started. All pods of one workload stop together.</p>
 <p>With a GPU-hour budget, <strong>Overview</strong> shows a <strong>GPU-hours</strong> bar (used this period vs. budget), the reset period (monthly, weekly, or every N hours) and the next reset (UTC+8). When the budget runs out you can't start new GPU jobs or workspaces until the reset; running jobs continue.</p>
 <h3 id="which-images-a-project-can-run">Which images a project can run<a class="headerlink" href="#which-images-a-project-can-run" title="Permanent link">&para;</a></h3>

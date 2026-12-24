@@ -2389,13 +2389,13 @@
 <hr />
 <h2 id="_3">儲存頁面<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p><img alt="儲存列表頁面" src="../../../assets/screenshots/storage-list.png" />
-<em>圖 1：儲存頁面的個人儲存和群組儲存分頁。</em></p>
+<em>圖 1：儲存頁面的群組儲存分頁。</em></p>
 <ul>
 <li><strong>個人儲存</strong> — 你自己的儲存空間，以卡片顯示，上面有檔案瀏覽器狀態（<strong>已停止</strong>、<strong>啟動中</strong>、<strong>執行中</strong>、<strong>停止中</strong>、<strong>錯誤</strong>）、使用量長條和檔案瀏覽器按鈕。</li>
-<li><strong>群組儲存</strong> — 你所屬群組的儲存空間，以表格顯示，欄位有：名稱（下方是所屬群組，游標移上去看建立時間）、狀態（<strong>Active</strong> 表示可以 mount，<strong>Terminating</strong> 表示正在移除，<strong>Missing</strong> 表示平台找不到；檔案瀏覽器沒停止時，它的狀態也會顯示在下方）、使用量與容量（例如 <code>12 / 50 Gi</code>，還沒量到用量時只顯示大小）、你的權限和操作圖示。螢幕較窄、表格要左右捲動時，操作圖示仍固定在右側。</li>
+<li><strong>群組儲存</strong> — 你所屬群組的儲存空間，一列一個：名稱（下方是所屬群組，游標移上去看建立時間）、使用量與容量（例如 <code>12 / 50 Gi</code>，還沒量到用量時只顯示大小）、你的權限（<strong>讀取</strong>、<strong>寫入</strong> 或 <strong>無</strong>）和操作按鈕。名稱旁邊出現狀態，代表這個儲存空間目前不能用：<strong>Terminating</strong> 是正在移除，<strong>Missing</strong> 是平台找不到。儲存空間有六個以上時，可以搜尋或依群組篩選。</li>
 </ul>
 <p>停止 workspace 不會 unmount 群組儲存空間。要等管理員把它從專案移除或刪除，才會 unmount。</p>
-<p>檔案瀏覽器狀態是 <strong>錯誤</strong>，代表它意外停了。點 <strong>啟動 FileBrowser</strong>（群組儲存空間用 <strong>操作</strong> 欄的圖示）重啟就好，檔案不會有事。</p>
+<p>檔案瀏覽器狀態是 <strong>錯誤</strong>，代表它意外停了。點 <strong>啟動 FileBrowser</strong>（群組儲存空間用該列的按鈕）重啟就好，檔案不會有事。</p>
 <h3 id="_4">使用量長條<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <p>長條顯示 <code>已用 / 總共 Gi</code> 和百分比。用到 70% 變琥珀色，90% 變紅色。</p>
 <p><strong>容量</strong> 是配給你的空間，<strong>使用量</strong> 是已寫入的量。破折號（<code>—</code>）是還沒量到，不是空的。數字每幾分鐘更新一次。</p>
@@ -2419,7 +2419,7 @@
 <li>點 <strong>開啟 FileBrowser</strong>，會在新分頁開啟。</li>
 <li>用完點 <strong>停止 FileBrowser</strong>。</li>
 </ol>
-<p>群組儲存空間用 <strong>操作</strong> 欄的圖示：先 <strong>啟動 FileBrowser</strong>，再 <strong>瀏覽</strong>，用完 <strong>停止 FileBrowser</strong>。你在該儲存空間的權限是 <strong>無權限</strong> 的話，就看不到這些圖示。</p>
+<p>群組儲存空間用該列的按鈕：先 <strong>啟動 FileBrowser</strong>，再 <strong>瀏覽檔案</strong>，用完點停止圖示。你的權限是 <strong>無</strong> 的話，就看不到這些按鈕。</p>
 <p><img alt="檔案瀏覽器" src="../../../assets/screenshots/storage-browser.png" />
 <em>圖 2：檔案瀏覽器，可上傳、下載、刪除。</em></p>
 <p>檔案瀏覽器可以開資料夾、上傳（拖曳或選檔）、下載檔案和資料夾、建立資料夾，也能刪除。刪除會馬上生效。</p>
@@ -2460,7 +2460,7 @@
 </tbody>
 </table>
 <p>群組管理員把你設成 <strong>無</strong>，專案或群組原本給的權限都不算，清除後才恢復。要改權限請找群組管理員，他們可以在群組的儲存分頁批次修改（見 <a href="../groups/">群組</a>）。</p>
-<p>群組成員都看得到 <strong>權限</strong> 圖示，但只有群組管理者和管理員打得開權限頁，其他人會被帶回儲存頁。</p>
+<p>只有群組管理者和管理員看得到 <strong>管理權限</strong> 按鈕，也只有他們能打開權限頁。</p>
 <p>權限適用於你跑的所有東西，不只 workspace。沒有權限的儲存空間，YAML 寫了名稱也掛不上。沒加進專案的儲存空間，在該專案不能 mount。</p>
 <p><strong>唯讀就是唯讀。</strong> 權限是 <strong>讀取</strong>，就在所有 workspace、job 和 deploy 裡唯讀。YAML 寫 <code>readOnly: false</code> 沒用，平台會改回來。專案或群組管理者也一樣：管理者角色只是不受「群組儲存空間對一般成員一律唯讀」這條規則限制，不會提高個別儲存空間的權限。</p>
 <hr />

@@ -2558,7 +2558,7 @@
 <p>A plan has two weekly windows, in Taiwan time (UTC+8).</p>
 <p><strong>Schedule Window</strong> is when you can start work. Outside it, <strong>Start</strong> is rejected on every queue; wait for the next window or ask an admin to update the plan. Running work follows the plan's stop policy.</p>
 <p><strong>Burst Windows</strong> add <strong>priority queues</strong>, only while the schedule window is also open. Empty means no priority hours. About 5–6 minutes after a burst window closes, a workspace still on a priority queue is not restarted: it moves to the plan's normal queue for the same GPU model, takes that queue's priority, and can be preempted only if that queue is <strong>Preemptible</strong>. You get a bell notification. With no normal queue for that GPU model, the workspace is stopped, with a separate notification.</p>
-<p>For example, with schedule 09:00–18:00 and burst 13:00–15:00, ordinary queues work 09:00–18:00 and priority queues 13:00–15:00. The project's <strong>Plan</strong> tab shows both countdowns.</p>
+<p>For example, with schedule 09:00–18:00 and burst 13:00–15:00, ordinary queues work 09:00–18:00 and priority queues 13:00–15:00. The project's <strong>Plan</strong> tab shows both.</p>
 <hr />
 <h2 id="connect-to-your-workspace">Connect to your workspace<a class="headerlink" href="#connect-to-your-workspace" title="Permanent link">&para;</a></h2>
 <p>When the workspace is <strong>Running</strong>, click <strong>Open</strong>; no setup needed.</p>

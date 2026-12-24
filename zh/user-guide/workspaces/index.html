@@ -2558,8 +2558,8 @@
 <p>Plan 有兩組每週時段，都是台灣時間（UTC+8）。</p>
 <p><strong>排程時段</strong> 是你能啟動 job 的時間。時段之外不能送出新 job，任何 queue 都一樣，包括預設 queue 和優先 queue。已經在跑的 job 依 plan 的停止 policy 處理。</p>
 <p><strong>Burst 時段</strong> 只在排程時段也開著時，才多給你 <strong>優先 queue</strong>。Burst 時段留空，就沒有優先時段。Burst 時段內還在跑的 workspace 不受影響。Burst 時段結束約 5–6 分鐘後，還在優先 queue 上的 workspace 不會重啟。它會改到 plan 中同 GPU 型號的一般 queue，用那個 queue 的 priority，你會收到鈴鐺通知。只有那個 queue 標示為 <strong>會被 preempt</strong>，才可能被更高 priority 的 job preempt。Plan 中沒有相同 GPU 型號的一般 queue 的話，workspace 會停止，你會收到另一則通知。</p>
-<p>例如排程是 09:00–18:00、Burst 是 13:00–15:00：一般 queue 09:00 到 18:00 都能用，優先 queue 只有 13:00 到 15:00 能用。Dashboard 會分開顯示兩個倒數。</p>
-<p>排程時段之外按 <strong>啟動</strong> 會被拒絕：請等下一個時段，或請管理員調整 plan。專案的 <strong>Plan</strong> 分頁也看得到兩個倒數。</p>
+<p>例如排程是 09:00–18:00、Burst 是 13:00–15:00：一般 queue 09:00 到 18:00 都能用，優先 queue 只有 13:00 到 15:00 能用。專案的 <strong>Plan</strong> 分頁會分開顯示兩種時段。</p>
+<p>排程時段之外按 <strong>啟動</strong> 會被拒絕：請等下一個時段，或請管理員調整 plan。專案的 <strong>Plan</strong> 分頁看得到下次什麼時候開放。</p>
 <hr />
 <h2 id="workspace_4">連線到 workspace<a class="headerlink" href="#workspace_4" title="Permanent link">&para;</a></h2>
 <p><strong>執行中</strong> 之後點 <strong>開啟</strong>，瀏覽器會直接連上，不用設定。</p>
