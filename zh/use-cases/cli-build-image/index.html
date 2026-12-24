@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#_1" class="md-skip">
+        <a href="#build-image" class="md-skip">
           跳轉到
         </a>
       
@@ -1190,7 +1190,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         事前準備
@@ -1201,7 +1201,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         會用到什麼
@@ -1237,7 +1237,7 @@
   <a href="#step-3-build" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 3：建置
+        步驟 3：build
       
     </span>
   </a>
@@ -1248,7 +1248,7 @@
   <a href="#step-4-use-the-image" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 4：使用映像
+        步驟 4：使用 image
       
     </span>
   </a>
@@ -1256,7 +1256,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         成果
@@ -1267,7 +1267,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         延伸閱讀
@@ -2203,7 +2203,7 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#_2" class="md-nav__link">
+  <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         事前準備
@@ -2214,7 +2214,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
         會用到什麼
@@ -2250,7 +2250,7 @@
   <a href="#step-3-build" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 3：建置
+        步驟 3：build
       
     </span>
   </a>
@@ -2261,7 +2261,7 @@
   <a href="#step-4-use-the-image" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 4：使用映像
+        步驟 4：使用 image
       
     </span>
   </a>
@@ -2269,7 +2269,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         成果
@@ -2280,7 +2280,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         延伸閱讀
@@ -2310,21 +2310,21 @@
   
 
 
-<h1 id="_1">從筆電建置自己的映像<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>平台內建的映像涵蓋了常用框架，但專案做久了，總會需要多裝一個套件、鎖定某個版本，或把自己的程式一起包進去。這些都不用在筆電上裝 Docker。<code>cscc-cli build</code> 把資料夾上傳，平台的建置引擎建好映像，存進專案的私有映像倉庫，config file 直接就能用。</p>
-<p>這篇建置的映像，就是<a href="../config-file-ddp/">兩張 GPU 訓練</a>和 <a href="../remote-desktop-tensorboard/">GPU 桌面</a>那兩篇用的。跟著做完，你會有：</p>
+<h1 id="build-image">從筆電 build 自己的 image<a class="headerlink" href="#build-image" title="Permanent link">&para;</a></h1>
+<p>平台內建的 image 涵蓋了常用框架，但專案做久了，總會需要多裝一個套件、鎖定某個版本，或把自己的程式一起包進去。這些都不用在筆電上裝 Docker。<code>cscc-cli build</code> 把資料夾上傳，平台的 build 引擎建好 image，存進專案的 private registry，config file 直接就能用。</p>
+<p>這篇 build 的 image，就是<a href="../config-file-ddp/">兩張 GPU 訓練</a>和 <a href="../remote-desktop-tensorboard/">GPU Desktop</a>那兩篇用的。跟著做完，你會有：</p>
 <ul>
 <li>筆電上裝好並登入的 <code>cscc-cli</code></li>
-<li>一個裝好 PyTorch、TensorBoard、Matplotlib 和你的程式的映像，放在專案的映像倉庫</li>
-<li>可以直接寫進 config file 的映像位址</li>
+<li>一個裝好 PyTorch、TensorBoard、Matplotlib 和你的程式的 image，放在專案的 registry</li>
+<li>可以直接寫進 config file 的 image 位址</li>
 </ul>
-<h2 id="_2">事前準備<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_1">事前準備<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
-<li>連得上 VPN，在某個開了 <strong>映像建置權限</strong> 的專案裡有 <strong>管理者</strong> 角色</li>
+<li>連得上 VPN，在某個開了 <strong>Image build 權限</strong> 的專案裡有 <strong>管理者</strong> 角色</li>
 <li>已經有 API token（在<a href="../../user-guide/settings/#api-tokens-and-cli">設定</a>建立）</li>
 <li>大約 15 分鐘</li>
 </ul>
-<h2 id="_3">會用到什麼<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_2">會用到什麼<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -2337,26 +2337,26 @@
 <tr>
 <td><code>cscc-cli</code></td>
 <td>你的筆電</td>
-<td>打包資料夾、上傳、即時顯示建置日誌</td>
+<td>打包資料夾、上傳、即時顯示 build log</td>
 </tr>
 <tr>
-<td>建置引擎</td>
+<td>Build 引擎</td>
 <td>平台</td>
-<td>執行 Dockerfile；全平台一次建置一個</td>
+<td>執行 Dockerfile；全平台一次 build 一個</td>
 </tr>
 <tr>
-<td>專案映像倉庫</td>
+<td>專案 registry</td>
 <td>平台</td>
-<td>存放映像，只有你的專案看得到</td>
+<td>存放 image，只有你的專案看得到</td>
 </tr>
 </tbody>
 </table>
 <h2 id="step-1-install-cscc-cli">步驟 1：安裝 cscc-cli<a class="headerlink" href="#step-1-install-cscc-cli" title="Permanent link">&para;</a></h2>
-<p>登入儀表板，打開 <strong>設定 → 安全性 → 下載</strong>（<a href="../../user-guide/settings/#downloads">說明</a>），下載你系統的檔案。Linux 接著執行：</p>
+<p>登入 dashboard，打開 <strong>設定 → 安全性 → 下載</strong>（<a href="../../user-guide/settings/#downloads">說明</a>），下載你系統的檔案。Linux 接著執行：</p>
 <div class="highlight"><pre><span></span><code>chmod<span class="w"> </span>+x<span class="w"> </span>cscc-cli-linux-amd64
 sudo<span class="w"> </span>mv<span class="w"> </span>cscc-cli-linux-amd64<span class="w"> </span>/usr/local/bin/cscc-cli
 </code></pre></div>
-<p>macOS 用 <code>darwin</code> 開頭的檔案；Windows 見<a href="../../user-guide/cli/#install">安裝</a>。CLI 已經內建平台的憑證。</p>
+<p>macOS 用 <code>darwin</code> 開頭的檔案；Windows 見<a href="../../user-guide/cli/#install">安裝</a>。CLI 已經內建平台的 certificate。</p>
 <p>用 token 登入，確認身分：</p>
 <div class="highlight"><pre><span></span><code>cscc-cli<span class="w"> </span>login<span class="w"> </span>--api-url<span class="w"> </span>https://api.cscc.nthu.edu.tw<span class="w"> </span>--token<span class="w"> </span>cscc_...
 cscc-cli<span class="w"> </span>whoami
@@ -2382,10 +2382,10 @@ cscc-cli<span class="w"> </span>whoami
 <span class="k">COPY</span><span class="w"> </span>train_ddp.py<span class="w"> </span>plot_runs.py<span class="w"> </span>/app/
 <span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
 </code></pre></div>
-<p>① <code>apt-get upgrade -y</code> 會補上基底映像的安全性更新，映像第一次啟動前的安全檢查就比較不會擋下它。
-② 這個基底映像把 Python 標成系統管理，<code>pip</code> 要加 <code>--break-system-packages</code>。沒加的話，建置會停在 <em>externally-managed-environment</em>。
-③ 套件都要在建置時裝好，執行中的容器沒辦法 <code>apt-get install</code>。</p>
-<h2 id="step-3-build">步驟 3：建置<a class="headerlink" href="#step-3-build" title="Permanent link">&para;</a></h2>
+<p>① <code>apt-get upgrade -y</code> 會補上 base image 的安全性更新，image 第一次啟動前的安全檢查就比較不會擋下它。
+② 這個 base image 把 Python 標成系統管理，<code>pip</code> 要加 <code>--break-system-packages</code>。沒加的話，build 會停在 <em>externally-managed-environment</em>。
+③ 套件都要在 build 時裝好，執行中的 container 沒辦法 <code>apt-get install</code>。</p>
+<h2 id="step-3-build">步驟 3：build<a class="headerlink" href="#step-3-build" title="Permanent link">&para;</a></h2>
 <p>在資料夾裡執行：</p>
 <div class="highlight"><pre><span></span><code>cscc-cli<span class="w"> </span>build<span class="w"> </span>--project<span class="w"> </span>&lt;專案<span class="w"> </span>ID&gt;<span class="w"> </span>--name<span class="w"> </span>ddp-trainer<span class="w"> </span>--tag<span class="w"> </span>v1<span class="w"> </span>.
 </code></pre></div>
@@ -2400,22 +2400,22 @@ Streaming build logs...
 #11 DONE 36.4s
 Build job build-arch-ddp-trainer-b0a6ada9 completed.
 </code></pre></div>
-<p>這次建置花了 9 分鐘。3 GB 的基底映像在之前的建置已經進了快取；換新的基底映像時，第一次建置還要再下載它。建置引擎閒置時會關掉，所以隔一陣子後的第一次建置，要多等一分鐘左右讓它啟動。</p>
-<h2 id="step-4-use-the-image">步驟 4：使用映像<a class="headerlink" href="#step-4-use-the-image" title="Permanent link">&para;</a></h2>
-<p><strong>Destination</strong> 那一行就是映像位址，寫進 config file 的 <code>image:</code> 欄位：</p>
+<p>這次 build 花了 9 分鐘。3 GB 的 base image 在之前的 build 已經進了 cache；換新的 base image 時，第一次 build 還要再下載它。Build 引擎閒置時會關掉，所以隔一陣子後的第一次 build，要多等一分鐘左右讓它啟動。</p>
+<h2 id="step-4-use-the-image">步驟 4：使用 image<a class="headerlink" href="#step-4-use-the-image" title="Permanent link">&para;</a></h2>
+<p><strong>Destination</strong> 那一行就是 image 位址，寫進 config file 的 <code>image:</code> 欄位：</p>
 <div class="highlight"><pre><span></span><code><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">192.168.110.1:30003/p26000001/ddp-trainer:v1</span>
 </code></pre></div>
-<p><a href="../config-file-ddp/">用 config file 在兩張 GPU 上訓練</a>部署的就是這個映像。</p>
-<h2 id="_4">成果<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
-<p>筆電上不用裝 Docker，映像在平台上建好，只有你的專案拉得到。之後：</p>
+<p><a href="../config-file-ddp/">用 config file 在兩張 GPU 上訓練</a>deploy 的就是這個 image。</p>
+<h2 id="_3">成果<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p>筆電上不用裝 Docker，image 在平台上建好，只有你的專案拉得到。之後：</p>
 <ul>
-<li>改了 Dockerfile 就換一個 <code>--tag</code> 重新建置，舊的 tag 留給還在用它的 config file。</li>
-<li>建置時要帶的值用 <code>--build-arg KEY=VALUE</code> 傳（<a href="../../user-guide/cli/#build-arguments">說明</a>）。</li>
-<li>用 <code>cscc-cli build --follow=false</code> 送出後就能關掉終端機，建置歷史在儀表板上看得到。</li>
+<li>改了 Dockerfile 就換一個 <code>--tag</code> 重新 build，舊的 tag 留給還在用它的 config file。</li>
+<li>Build 時要帶的值用 <code>--build-arg KEY=VALUE</code> 傳（<a href="../../user-guide/cli/#build-arguments">說明</a>）。</li>
+<li>用 <code>cscc-cli build --follow=false</code> 送出後就能關掉終端機，build 歷史在 dashboard 上看得到。</li>
 </ul>
-<h2 id="_5">延伸閱讀<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h2 id="_4">延伸閱讀<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../../user-guide/cli/">命令列工具</a>：登入、建置、token</li>
+<li><a href="../../user-guide/cli/">命令列工具</a>：登入、build、token</li>
 <li><a href="https://docs.docker.com/reference/dockerfile/">Dockerfile 參考（英文）</a></li>
 </ul>
 

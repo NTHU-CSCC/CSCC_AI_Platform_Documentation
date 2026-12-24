@@ -977,10 +977,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#2-job" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 2：送出工作
+        步驟 2：送出 job
       
     </span>
   </a>
@@ -999,10 +999,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4" class="md-nav__link">
+  <a href="#4-session" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 4：結束工作階段
+        步驟 4：結束 session
       
     </span>
   </a>
@@ -2236,10 +2236,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#2-job" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 2：送出工作
+        步驟 2：送出 job
       
     </span>
   </a>
@@ -2258,10 +2258,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#4" class="md-nav__link">
+  <a href="#4-session" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 4：結束工作階段
+        步驟 4：結束 session
       
     </span>
   </a>
@@ -2311,8 +2311,8 @@
 
 
 <h1 id="ray-data-gpu">用 Ray Data 在 GPU 上批次推論<a class="headerlink" href="#ray-data-gpu" title="Permanent link">&para;</a></h1>
-<p>模型訓練完，接著常常是一千萬筆資料等著算分數。在工作區裡只能靠一張 GPU 從頭算到尾。改用 Ray Data，每個 GPU worker 只載入一次模型，各自分一部分資料來算。下面這次實測，兩張 RTX 5090 算完一千萬筆花 184 秒，速度是一張 GPU 的 1.99 倍。</p>
-<p>這篇先用一張 GPU、再用兩張，拿多層感知器（MLP）幫一份 Parquet 資料算分數。跟著做完，你會有：</p>
+<p>模型訓練完，接著常常是一千萬筆資料等著算分數。在 workspace 裡只能靠一張 GPU 從頭算到尾。改用 Ray Data，每個 GPU worker 只載入一次模型，各自分一部分資料來算。下面這次實測，兩張 RTX 5090 算完一千萬筆花 184 秒，速度是一張 GPU 的 1.99 倍。</p>
+<p>這篇先用一張 GPU、再用兩張，拿 MLP（multilayer perceptron）幫一份 Parquet 資料算分數。跟著做完，你會有：</p>
 <ul>
 <li>一支 Ray Data 程式，每張 GPU 只載入一次模型，資料分批送進去算</li>
 <li>輸入、模型和結果都在你的儲存空間，後續的流程可以直接讀</li>
@@ -2320,7 +2320,7 @@
 </ul>
 <h2 id="_1">事前準備<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
-<li>筆電已經能送 Ray 工作：照<a href="../ray-gpu-sweep/#step-1-set-up-your-laptop">用 Ray 在多張 GPU 上搜尋參數</a>的步驟 1 設定，<code>"X-CSCC-GPUs"</code> 設成 <code>"2"</code></li>
+<li>筆電已經能送 Ray job：照<a href="../ray-gpu-sweep/#step-1-set-up-your-laptop">用 Ray 在多張 GPU 上搜尋參數</a>的步驟 1 設定，<code>"X-CSCC-GPUs"</code> 設成 <code>"2"</code></li>
 <li>儲存空間還有大約 3 GB</li>
 <li>大約 15 分鐘</li>
 </ul>
@@ -2336,7 +2336,7 @@
 <tbody>
 <tr>
 <td><code>batch_score.py</code></td>
-<td>Ray 工作階段</td>
+<td>Ray session</td>
 <td>第一次執行時產生資料和模型，再分別量一張和兩張 GPU 的時間</td>
 </tr>
 <tr>
@@ -2442,10 +2442,10 @@
 <p>① <code>ActorPoolStrategy(size=gpus)</code> 配上 <code>num_gpus=1</code>，代表每張 GPU 開一個 <code>Scorer</code>。哪個 worker 先算完，Ray Data 就先給它下一批，慢的 GPU 不會拖住其他張。
 ② 模型在 <code>__init__</code> 載入，每個 worker 只載一次，不是每一批都重載。
 ③ 第一次呼叫 <code>score</code> 是暖機：先把兩個 GPU worker 都開起來再開始計時，量到的才是推論速度，不含啟動時間。</p>
-<h2 id="2">步驟 2：送出工作<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<h2 id="2-job">步驟 2：送出 job<a class="headerlink" href="#2-job" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>ray<span class="w"> </span>job<span class="w"> </span>submit<span class="w"> </span>--working-dir<span class="w"> </span>.<span class="w"> </span>--<span class="w"> </span>python<span class="w"> </span>batch_score.py<span class="w"> </span>--data<span class="w"> </span>/home/&lt;你的使用者名稱&gt;/ray-batch
 </code></pre></div>
-<p>第一次執行會先把一千萬筆輸入資料（約 3 GB）寫進儲存空間。這次整個工作含暖機跑了 12 分 35 秒。</p>
+<p>第一次執行會先把一千萬筆輸入資料（約 3 GB）寫進儲存空間。這次整個 job 含暖機跑了 12 分 35 秒。</p>
 <h2 id="3">步驟 3：看結果<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>1 GPU: 10,000,000 rows in 365.3 s = 27,373 rows/s
                                   worker  count()
@@ -2484,22 +2484,22 @@ Job 'raysubmit_9D8aJvW94WFZeh65' succeeded
 </table>
 <ul>
 <li>兩個 worker 各算了五百萬筆，分得很平均，所以速度剛好翻倍。</li>
-<li>能這麼接近線性，是因為主要的工作都在 GPU 上。模型太小的話，讀寫 Parquet 的時間比矩陣運算還長，多一張 GPU 也快不了：試跑時只用一層 1,024 單元的版本，一張和兩張都是 11 秒左右。</li>
+<li>能這麼接近線性，是因為時間大多花在 GPU 運算上。模型太小的話，讀寫 Parquet 的時間比矩陣運算還長，多一張 GPU 也快不了：試跑時只用一層 1,024 單元的版本，一張和兩張都是 11 秒左右。</li>
 </ul>
 <p>結果存在 <code>/home/&lt;你的使用者名稱&gt;/ray-batch/scores-2gpu/</code>，是有 <code>id</code>、<code>score</code>、<code>worker</code> 三個欄位的 Parquet 檔。</p>
-<h2 id="4">步驟 4：結束工作階段<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
-<p>連續 30 分鐘沒有送新工作，工作階段會自動結束。想馬上把 GPU 還回去，打開專案的 <strong>Ray</strong> 分頁，在 <strong>Ray 工作階段</strong> 按 <strong>結束工作階段</strong>。</p>
+<h2 id="4-session">步驟 4：結束 session<a class="headerlink" href="#4-session" title="Permanent link">&para;</a></h2>
+<p>連續 30 分鐘沒有送新 job，session 會自動結束。想馬上把 GPU 還回去，打開專案的 <strong>Ray</strong> 分頁，在 <strong>Ray session</strong> 按 <strong>結束 session</strong>。</p>
 <h2 id="_3">成果<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>你做出了一個批次推論工作：每張 GPU 放一份模型，資料平均分給它們算。換成自己的資料和模型：</p>
+<p>你做出了一個批次推論 job：每張 GPU 放一份模型，資料平均分給它們算。換成自己的資料和模型：</p>
 <ul>
 <li>把資料存成 Parquet 放進儲存空間，<code>--data</code> 指到那個資料夾；<code>input/</code> 已經存在時，程式不會再產生資料。</li>
 <li>把 <code>make_model</code> 和 <code>Scorer.__call__</code> 裡的迴圈換成你的模型，權重在 <code>__init__</code> 載入。</li>
-<li>想用更多張 GPU，<code>X-CSCC-GPUs</code> 和 <code>--max-gpus</code> 一起調高，再結束目前的工作階段，下次送出才會套用。</li>
+<li>想用更多張 GPU，<code>X-CSCC-GPUs</code> 和 <code>--max-gpus</code> 一起調高，再結束目前的 session，下次送出才會套用。</li>
 <li>需要 PyTorch，到 <strong>申請</strong> 頁提出（<a href="../../user-guide/ray/#what-goes-in-the-upload-and-what-goes-in-the-image">細節</a>）。</li>
 </ul>
 <h2 id="_4">延伸閱讀<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../../user-guide/ray/">Ray 工作</a>：標頭、配額、錯誤訊息</li>
+<li><a href="../../user-guide/ray/">Ray job</a>：header、quota、錯誤訊息</li>
 <li><a href="https://docs.ray.io/en/latest/data/batch_inference.html">Ray Data 批次推論（英文）</a></li>
 <li><a href="../ray-gpu-sweep/">用 Ray 在多張 GPU 上搜尋參數</a></li>
 </ul>

@@ -617,7 +617,7 @@
   <a href="#l1-1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        L1-1 — 部署 Pod
+        L1-1 — Deploy Pod
       
     </span>
   </a>
@@ -628,7 +628,7 @@
   <a href="#l1-2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        L1-2 — 部署 Deployment
+        L1-2 — Deploy Deployment
       
     </span>
   </a>
@@ -639,7 +639,7 @@
   <a href="#l1-3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        L1-3 — 部署 Job
+        L1-3 — Deploy Job
       
     </span>
   </a>
@@ -672,7 +672,7 @@
   <a href="#l3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        L3 — 自己建置映像
+        L3 — 自己 build image
       
     </span>
   </a>
@@ -2178,7 +2178,7 @@
   <a href="#l1-1" class="md-nav__link">
     <span class="md-ellipsis">
       
-        L1-1 — 部署 Pod
+        L1-1 — Deploy Pod
       
     </span>
   </a>
@@ -2189,7 +2189,7 @@
   <a href="#l1-2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        L1-2 — 部署 Deployment
+        L1-2 — Deploy Deployment
       
     </span>
   </a>
@@ -2200,7 +2200,7 @@
   <a href="#l1-3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        L1-3 — 部署 Job
+        L1-3 — Deploy Job
       
     </span>
   </a>
@@ -2233,7 +2233,7 @@
   <a href="#l3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        L3 — 自己建置映像
+        L3 — 自己 build image
       
     </span>
   </a>
@@ -2272,13 +2272,13 @@
 
 
 <h1 id="_1">實驗室學生<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>跑正式的工作、自己建映像、保留 GPU。先看<a href="../basics/">從這裡開始</a>。</p>
+<p>跑正式的 job、自己 build image、保留 GPU。先看<a href="../basics/">從這裡開始</a>。</p>
 <div class="admonition info">
 <p class="admonition-title">關於這些影片</p>
 <p>影片沒有旁白，看每段上方的文字。</p>
 </div>
 <hr />
-<h2 id="l1-1">L1-1 — 部署 Pod<a class="headerlink" href="#l1-1" title="Permanent link">&para;</a></h2>
+<h2 id="l1-1">L1-1 — Deploy Pod<a class="headerlink" href="#l1-1" title="Permanent link">&para;</a></h2>
 <p>Pod 只跑一次，掛了不會自動重啟，名稱就是你取的。</p>
 <video class="tutorial" controls preload="metadata" playsinline poster="../../../assets/videos/posters/l1-1-deploy-pod.jpg">
   <source src="../../../assets/videos/l1-1-deploy-pod.mp4" type="video/mp4">
@@ -2286,16 +2286,16 @@
 
 <p><em>0:57．無聲．完整說明見<a href="../../user-guide/projects/">專案</a></em></p>
 <hr />
-<h2 id="l1-2">L1-2 — 部署 Deployment<a class="headerlink" href="#l1-2" title="Permanent link">&para;</a></h2>
-<p><strong>副本數</strong> 是同時跑幾個，Pod 名稱後面會多兩段隨機字串。</p>
+<h2 id="l1-2">L1-2 — Deploy Deployment<a class="headerlink" href="#l1-2" title="Permanent link">&para;</a></h2>
+<p><strong>Replica 數</strong> 是同時跑幾個，Pod 名稱後面會多兩段隨機字串。</p>
 <video class="tutorial" controls preload="metadata" playsinline poster="../../../assets/videos/posters/l1-2-deploy-deployment.jpg">
   <source src="../../../assets/videos/l1-2-deploy-deployment.mp4" type="video/mp4">
 </video>
 
 <p><em>1:41．無聲．完整說明見<a href="../../user-guide/projects/">專案</a></em></p>
 <hr />
-<h2 id="l1-3">L1-3 — 部署 Job<a class="headerlink" href="#l1-3" title="Permanent link">&para;</a></h2>
-<p><strong>完成數</strong> 是總共要跑幾次，<strong>平行數</strong> 是同時幾個在跑。Job 跑完就結束，Pod 和 Deployment 不會。<strong>完成數</strong> 比 <strong>平行數</strong> 大時，平台會拒絕部署。Job 的 Pod 只會啟動一次，不會為了湊滿次數重跑。</p>
+<h2 id="l1-3">L1-3 — Deploy Job<a class="headerlink" href="#l1-3" title="Permanent link">&para;</a></h2>
+<p><strong>Completions</strong> 是總共要跑幾次，<strong>Parallelism</strong> 是同時幾個在跑。Job 跑完就結束，Pod 和 Deployment 不會。<strong>Completions</strong> 比 <strong>Parallelism</strong> 大時，平台會拒絕 deploy。Job 的 Pod 只會啟動一次，不會為了湊滿次數重跑。</p>
 <video class="tutorial" controls preload="metadata" playsinline poster="../../../assets/videos/posters/l1-3-deploy-job.jpg">
   <source src="../../../assets/videos/l1-3-deploy-job.mp4" type="video/mp4">
 </video>
@@ -2303,7 +2303,7 @@
 <p><em>1:52．無聲．完整說明見<a href="../../user-guide/projects/">專案</a></em></p>
 <hr />
 <h2 id="l1-4">L1-4 — 刪除單一 Pod（上）<a class="headerlink" href="#l1-4" title="Permanent link">&para;</a></h2>
-<p>同一份 config file 的東西一起部署、一起刪除。刪掉其中任何一個 Pod，那次部署建立的都會一起刪掉。</p>
+<p>同一份 config file 的東西一起 deploy、一起刪除。刪掉其中任何一個 Pod，那次 deploy 建立的都會一起刪掉。</p>
 <video class="tutorial" controls preload="metadata" playsinline poster="../../../assets/videos/posters/l1-4-delete-cascade-1.jpg">
   <source src="../../../assets/videos/l1-4-delete-cascade-1.mp4" type="video/mp4">
 </video>
@@ -2311,15 +2311,15 @@
 <p><em>0:13．無聲．完整說明見<a href="../../user-guide/projects/">專案</a></em></p>
 <hr />
 <h2 id="l1-5">L1-5 — 刪除單一 Pod（下）<a class="headerlink" href="#l1-5" title="Permanent link">&para;</a></h2>
-<p>Pod、Deployment 和 Job 會一起消失。想分開管理，就拆成不同的 config file 部署。</p>
+<p>Pod、Deployment 和 Job 會一起消失。想分開管理，就拆成不同的 config file deploy。</p>
 <video class="tutorial" controls preload="metadata" playsinline poster="../../../assets/videos/posters/l1-5-delete-cascade-2.jpg">
   <source src="../../../assets/videos/l1-5-delete-cascade-2.mp4" type="video/mp4">
 </video>
 
 <p><em>0:26．無聲．完整說明見<a href="../../user-guide/projects/">專案</a></em></p>
 <hr />
-<h2 id="l3">L3 — 自己建置映像<a class="headerlink" href="#l3" title="Permanent link">&para;</a></h2>
-<p>專案 → <strong>建置</strong> 分頁 → 上傳壓縮檔或貼上 Dockerfile → <strong>開始建置</strong>，再看即時日誌。所有專案共用一條建置佇列，一次只建一個。</p>
+<h2 id="l3">L3 — 自己 build image<a class="headerlink" href="#l3" title="Permanent link">&para;</a></h2>
+<p>專案 → <strong>Build</strong> 分頁 → 上傳壓縮檔或貼上 Dockerfile → <strong>開始 build</strong>，再看即時 log。所有專案共用一條 build queue，一次只 build 一個。</p>
 <video class="tutorial" controls preload="metadata" playsinline poster="../../../assets/videos/posters/l3-build-image.jpg">
   <source src="../../../assets/videos/l3-build-image.mp4" type="video/mp4">
 </video>
@@ -2327,7 +2327,7 @@
 <p><em>1:42．無聲．完整說明見<a href="../../user-guide/projects/">專案</a></em></p>
 <hr />
 <h2 id="l5">L5 — 保留 GPU Claim<a class="headerlink" href="#l5" title="Permanent link">&para;</a></h2>
-<p>先建 GPU Claim，部署時再選它。SM % 是你分到單張卡算力的百分比，不是卡的張數。</p>
+<p>先建 GPU Claim，deploy 時再選它。SM % 是你分到單張卡 compute 的百分比，不是卡的張數。</p>
 <video class="tutorial" controls preload="metadata" playsinline poster="../../../assets/videos/posters/l5-gpu-claim.jpg">
   <source src="../../../assets/videos/l5-gpu-claim.mp4" type="video/mp4">
 </video>

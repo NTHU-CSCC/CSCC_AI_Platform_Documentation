@@ -1559,10 +1559,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#gpu_1" class="md-nav__link">
+  <a href="#gpu-job" class="md-nav__link">
     <span class="md-ellipsis">
       
-        我的 GPU 工作
+        我的 GPU job
       
     </span>
   </a>
@@ -2178,10 +2178,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#gpu_1" class="md-nav__link">
+  <a href="#gpu-job" class="md-nav__link">
     <span class="md-ellipsis">
       
-        我的 GPU 工作
+        我的 GPU job
       
     </span>
   </a>
@@ -2219,11 +2219,11 @@
   
 
 
-<h1 id="_1">首頁儀表板<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>首頁儀表板回答三件事：什麼時候能用 GPU、現在有沒有空閒的 GPU、你有哪些工作在跑或在等。</p>
+<h1 id="_1">首頁<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p>首頁回答三件事：什麼時候能用 GPU、現在有沒有空閒的 GPU、你有哪些 job 在跑或在等。</p>
 <p><strong>適用對象：</strong> 所有登入的使用者。</p>
-<p><img alt="首頁儀表板" src="../../../assets/screenshots/home-dashboard-overview.png" />
-<em>圖 1：首頁儀表板，包含一週時段表、可用的 GPU 和我的 GPU 工作。</em></p>
+<p><img alt="首頁" src="../../../assets/screenshots/home-dashboard-overview.png" />
+<em>圖 1：首頁，包含一週時段表、可用的 GPU 和我的 GPU job。</em></p>
 <table>
 <thead>
 <tr>
@@ -2240,30 +2240,30 @@
 </tr>
 <tr>
 <td><strong>你目前可用的 GPU</strong></td>
-<td>你的方案能用、而且現在空著的 GPU，以及每台機器上每張卡的狀態</td>
+<td>你的 plan 能用、而且現在空著的 GPU，以及每台機器上每張卡的狀態</td>
 <td>每 10 秒</td>
 </tr>
 <tr>
-<td><strong>我的 GPU 工作</strong></td>
-<td>執行中和等待中的 GPU 工作，含已執行多久、何時自動停止、排第幾位</td>
+<td><strong>我的 GPU job</strong></td>
+<td>執行中和等待中的 GPU job，含已執行多久、何時自動停止、排第幾位</td>
 <td>每 15 秒</td>
 </tr>
 </tbody>
 </table>
 <hr />
 <h2 id="_2">我的專案時段<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p>每個有計畫的專案各有一個分頁，裡面是一週的時段表：每一列是一天（週一到週日），每一格是一小時，時間一律是台灣時間（UTC+8）。</p>
+<p>每個有 plan 的專案各有一個分頁，裡面是一週的時段表：每一列是一天（週一到週日），每一格是一小時，時間一律是台灣時間（UTC+8）。</p>
 <ul>
-<li><strong>淺藍色</strong>：排程時段，可以啟動工作。</li>
-<li><strong>深藍色加圓點</strong>：優先時段，可以選優先佇列。優先時段只在排程時段內生效。</li>
+<li><strong>淺藍色</strong>：排程時段，可以啟動 job。</li>
+<li><strong>深藍色加圓點</strong>：優先時段，可以選優先 queue。優先時段只在排程時段內生效。</li>
 <li><strong>黑框</strong>：現在這一小時。今天那一列會反白。</li>
 </ul>
 <p>時段表上方會顯示目前狀態，例如「優先時段未開放，下次週日 22:00 開始（還有 1 天 3 小時）」。手機上時段表可以左右滑動，打開時會先捲到現在的時間。</p>
-<p>優先時段結束時，還在優先佇列上的工作會移到一般佇列；計畫沒有同型號 GPU 的一般佇列時，工作會停止。細節見<a href="../concepts/#plan-window">計畫時段</a>。專案的 <strong>計畫</strong> 分頁用的是同一張時段表。</p>
+<p>優先時段結束時，還在優先 queue 上的 job 會移到一般 queue；plan 沒有同型號 GPU 的一般 queue 時，job 會停止。細節見<a href="../concepts/#plan-window">plan 的開放時段</a>。專案的 <strong>Plan</strong> 分頁用的是同一張時段表。</p>
 <hr />
 <h2 id="gpu">你目前可用的 GPU<a class="headerlink" href="#gpu" title="Permanent link">&para;</a></h2>
-<p>大數字是你的方案能用、而且現在整張空著的卡數，後面是你能用的總卡數。</p>
-<p>下面每台 GPU 機器一個框，標題寫出機器上各型號的卡數，例如「gpu2 · RTX 5090 ×4 · RTX PRO 6000 ×2」，後面是「可用 2 / 4」。框裡一格是一張卡，編號和 <code>nvidia-smi</code> 一樣；機器上有不只一個 NUMA 節點或 PCIe root 時，同一組的卡會排在一起。</p>
+<p>大數字是你的 plan 能用、而且現在整張空著的卡數，後面是你能用的總卡數。</p>
+<p>下面每台 GPU 機器一個框，標題寫出機器上各型號的卡數，例如「gpu2 · RTX 5090 ×4 · RTX PRO 6000 ×2」，後面是「可用 2 / 4」。框裡一格是一張卡，編號和 <code>nvidia-smi</code> 一樣；機器上有不只一個 NUMA node 或 PCIe root 時，同一組的卡會排在一起。</p>
 <table>
 <thead>
 <tr>
@@ -2286,37 +2286,37 @@
 </tr>
 <tr>
 <td>斜線</td>
-<td>不在你的方案內；框下方會寫出型號</td>
+<td>不在你的 plan 內；框下方會寫出型號</td>
 </tr>
 </tbody>
 </table>
 <p>把滑鼠移到卡上，或用鍵盤 Tab 移到機器框再用方向鍵切換，框下方會顯示這張卡的型號、狀態和 NUMA／PCIe 位置。</p>
-<p>完全沒有可用的卡時，卡片會告訴你還有沒有可搶佔佇列能騰出位置。管理員另外會看到 <strong>View Reports</strong> 按鈕，可以開啟稽核頁面。</p>
+<p>完全沒有可用的卡時，卡片會告訴你還有沒有 preemptible queue 能騰出位置。管理員另外會看到 <strong>查看報告</strong> 按鈕，可以開啟 audit 頁面。</p>
 <hr />
-<h2 id="gpu_1">我的 GPU 工作<a class="headerlink" href="#gpu_1" title="Permanent link">&para;</a></h2>
-<p>標題右邊顯示執行中和等待中的數量。一列是一個工作；用到好幾張卡的工作也只佔一列。</p>
-<p>執行中的工作會顯示：</p>
+<h2 id="gpu-job">我的 GPU job<a class="headerlink" href="#gpu-job" title="Permanent link">&para;</a></h2>
+<p>標題右邊顯示執行中和等待中的數量。一列是一個 job；用到好幾張卡的 job 也只佔一列。</p>
+<p>執行中的 job 會顯示：</p>
 <ul>
-<li>專案、佇列和 GPU 數量</li>
+<li>專案、queue 和 GPU 數量</li>
 <li>「已執行」：跑了多久</li>
 <li>「自動停止」：執行時間上限到了會在什麼時候停，和實際停止的算法一樣，從第一個 Pod 開始跑時起算。剩不到一小時會變成橘色。「沒有執行時間上限」代表不會因為時間到而被停掉。</li>
-<li>在可搶佔佇列上時，會註明「可能被搶佔」</li>
-<li>在優先佇列上時，會註明優先時段結束時會移到一般佇列</li>
+<li>在 preemptible queue 上時，會註明「可能被 preempt」</li>
+<li>在優先 queue 上時，會註明優先時段結束時會移到一般 queue</li>
 </ul>
-<p>等待中的工作會顯示佇列、GPU 數量、排第幾位（「第 3 位（共 8 位）」）和已經等了多久。</p>
-<p>這張卡片只能看不能操作。工作區到 <a href="../workspaces/">工作區</a> 頁面管理，部署到專案的 <strong>Resources</strong> 分頁管理。</p>
+<p>等待中的 job 會顯示 queue、GPU 數量、排第幾位（「第 3 位（共 8 位）」）和已經等了多久。</p>
+<p>這張卡片只能看不能操作。Workspace 到 <a href="../workspaces/">Workspace</a> 頁面管理，deployment 到專案的 <strong>資源</strong> 分頁管理。</p>
 <hr />
 <h2 id="_3">常見問題<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <details class="question">
 <summary>為什麼 <strong>你目前可用的 GPU</strong> 顯示 0？</summary>
-<p>符合條件的 GPU 或 SM 份額都被用掉了。有工作區停掉後，大約一分鐘內 GPU 就會空出來。</p>
+<p>符合條件的 GPU 或 SM share 都被用掉了。有 workspace 停掉後，大約一分鐘內 GPU 就會空出來。</p>
 </details>
 <details class="question">
-<summary>我的工作沒有顯示自動停止時間。</summary>
-<p>它的佇列和專案都沒設執行時間上限，或是它的 Pod 還沒開始跑。第一個 Pod 排到機器上之後就會顯示。</p>
+<summary>我的 job 沒有顯示自動停止時間。</summary>
+<p>它的 queue 和專案都沒設執行時間上限，或是它的 Pod 還沒開始跑。第一個 Pod 排到機器上之後就會顯示。</p>
 </details>
 <details class="question">
-<summary>我執行中的工作區沒有出現在我的 GPU 工作。</summary>
+<summary>我執行中的 workspace 沒有出現在我的 GPU job。</summary>
 <p>卡片每 15 秒更新一次。下次更新後還是沒有，請重新整理頁面（<code>F5</code>）。</p>
 </details>
 

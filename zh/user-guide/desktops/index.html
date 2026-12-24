@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#gpu" class="md-skip">
+        <a href="#gpu-desktop" class="md-skip">
           跳轉到
         </a>
       
@@ -2263,19 +2263,19 @@
   
 
 
-<h1 id="gpu">GPU 桌面<a class="headerlink" href="#gpu" title="Permanent link">&para;</a></h1>
-<p>GPU 桌面是在瀏覽器開的遠端桌面，跑在平台 GPU 上。可以是給 GUI 工具用的 Linux 桌面，或 Isaac Sim 串流。畫面傳給你，鍵盤滑鼠由你操作。</p>
-<p><strong>適用對象：</strong> 專案已由管理員開啟 <strong>遠端桌面權限</strong> 的成員。專案都沒開的話，頁面會顯示「你的專案尚未開放 Remote Desktop」，請找管理員。</p>
+<h1 id="gpu-desktop">GPU Desktop<a class="headerlink" href="#gpu-desktop" title="Permanent link">&para;</a></h1>
+<p>GPU Desktop 是在瀏覽器開的 Remote Desktop，跑在平台 GPU 上。可以是給 GUI 工具用的 Linux 桌面，或 Isaac Sim stream。畫面傳給你，鍵盤滑鼠由你操作。</p>
+<p><strong>適用對象：</strong> 專案已由管理員開啟 <strong>Remote Desktop 權限</strong> 的成員。專案都沒開的話，頁面會顯示「你的專案尚未開放 Remote Desktop」，請找管理員。</p>
 <hr />
 <h2 id="_1">在哪裡<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
-<p><strong>左側選單 → 工作區 → GPU 桌面</strong> 列出你所有專案的桌面，不論狀態。桌面不能在這頁建立，要像部署一樣從專案的 config file 啟動（見「啟動桌面」）。</p>
+<p><strong>左側選單 → Workspace → GPU Desktop</strong> 列出你所有專案的桌面，不論狀態。桌面不能在這頁建立，要從專案的 config file deploy（見「啟動桌面」）。</p>
 <hr />
 <h2 id="_2">啟動桌面<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
-<p>要有專案的 <strong>管理者</strong> 角色，和部署 config file 一樣。</p>
+<p>要有專案的 <strong>管理者</strong> 角色，和 deploy config file 一樣。</p>
 <ol>
-<li>開啟 <strong>專案 → [你的專案] → 配置</strong> 分頁，點 <strong>新增檔案</strong>。</li>
-<li>在 <strong>資源精靈</strong> 加一個 <code>Pod</code>（或只有一個 replica 的 <code>Deployment</code>），裡面一個容器，填映像、CPU 和記憶體。</li>
-<li>打開容器下方的 <strong>遠端桌面</strong> 開關。平台會把工作改成在瀏覽器桌面裡跑，不會重建你的映像。</li>
+<li>開啟 <strong>專案 → [你的專案] → Config</strong> 分頁，點 <strong>新增檔案</strong>。</li>
+<li>在 <strong>Resource Wizard</strong> 加一個 <code>Pod</code>（或只有一個 replica 的 <code>Deployment</code>），裡面一個 container，填 image、CPU 和 memory。</li>
+<li>打開 container 下方的 <strong>Remote Desktop</strong> 開關。平台會把 job 改成在瀏覽器桌面裡跑，不會重建你的 image。</li>
 <li>填桌面欄位：</li>
 </ol>
 <table>
@@ -2288,7 +2288,7 @@
 <tbody>
 <tr>
 <td><strong>桌面類型</strong></td>
-<td><strong>Linux 桌面</strong>（你的映像，放在桌面裡）或 <strong>Isaac Sim WebRTC</strong>（平台的 Isaac Sim 映像，用串流呈現）</td>
+<td><strong>Linux 桌面</strong>（你的 image，放在桌面裡）或 <strong>Isaac Sim WebRTC</strong>（平台的 Isaac Sim image，用 stream 呈現）</td>
 </tr>
 <tr>
 <td><strong>GPU 裝置類別</strong></td>
@@ -2305,14 +2305,14 @@
 </tbody>
 </table>
 <ol>
-<li>點 <strong>儲存</strong>，再 <strong>部署</strong> 這個版本。佇列和計畫時段的規則一樣適用。</li>
-<li>到 <strong>GPU 桌面</strong>，會看到你的桌面多了一列。狀態變成 <strong>可連線</strong> 後點 <strong>連線</strong>。</li>
+<li>點 <strong>儲存</strong>，再 <strong>Deploy</strong> 這個版本。Queue 和 plan 的開放時段的規則一樣適用。</li>
+<li>到 <strong>GPU Desktop</strong>，會看到你的桌面多了一列。狀態變成 <strong>可連線</strong> 後點 <strong>連線</strong>。</li>
 </ol>
 <div class="admonition note">
-<p class="admonition-title">遠端桌面工作負載的規則</p>
+<p class="admonition-title">Remote Desktop workload 的規則</p>
 <ul>
-<li>一個容器、一個 replica，不要自己設 GPU 請求或 GPU claim，GPU 由桌面欄位處理。</li>
-<li><strong>Isaac Sim WebRTC</strong> 需要平台的 Isaac Sim 映像和 VPN。只掛一個可讀寫的儲存空間，掛在 <code>/workspace</code>，不要再掛別的。CPU 和記憶體在專案配額內自己設，實測一個桌面約用 10 核心和 19 GB。</li>
+<li>一個 container、一個 replica，不要自己設 GPU request 或 GPU claim，GPU 由桌面欄位處理。</li>
+<li><strong>Isaac Sim WebRTC</strong> 需要平台的 Isaac Sim image 和 VPN。只掛一個可讀寫的儲存空間，掛在 <code>/workspace</code>，不要再掛別的。CPU 和 memory 在專案 quota 內自己設，實測一個桌面約用 10 核心和 19 GB。</li>
 <li>只能掛儲存空間（個人或群組），其他類型會被拒絕。</li>
 </ul>
 </div>
@@ -2344,13 +2344,13 @@
 </tr>
 <tr>
 <td><strong>部分可用</strong></td>
-<td>執行中，但有提醒（例如改用軟體編碼，比較慢、比較吃 CPU）</td>
+<td>執行中，但有提醒（例如改用軟體編碼，比較慢、比較耗 CPU）</td>
 <td><strong>連線</strong> 仍可用</td>
 </tr>
 <tr>
 <td><strong>失敗</strong></td>
 <td>啟動失敗</td>
-<td><strong>刪除</strong>，再重新部署</td>
+<td><strong>刪除</strong>，再重新 deploy</td>
 </tr>
 <tr>
 <td><strong>停止中</strong></td>
@@ -2360,34 +2360,34 @@
 <tr>
 <td><strong>已到期</strong></td>
 <td>時間到了</td>
-<td><strong>刪除</strong>，需要時重新部署</td>
+<td><strong>刪除</strong>，需要時重新 deploy</td>
 </tr>
 </tbody>
 </table>
-<p>每一列有狀態徽章、桌面名稱、專案、GPU 型號、編碼器、映像和到期時間。不是 <strong>可連線</strong> 的列，有原因就會顯示（<strong>失敗</strong> 紅色，其餘琥珀色）。映像裡沒有圖形函式庫的話，桌面打不開，也不會有 <strong>連線</strong> 按鈕。<strong>失敗</strong> 與 <strong>已到期</strong> 的列有 <strong>刪除</strong> 按鈕。</p>
+<p>每一列有狀態徽章、桌面名稱、專案、GPU 型號、編碼器、image 和到期時間。不是 <strong>可連線</strong> 的列，有原因就會顯示（<strong>失敗</strong> 紅色，其餘琥珀色）。Image 裡沒有圖形函式庫的話，桌面打不開，也不會有 <strong>連線</strong> 按鈕。<strong>失敗</strong> 與 <strong>已到期</strong> 的列有 <strong>刪除</strong> 按鈕。</p>
 <hr />
 <h2 id="_4">連線<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Linux 桌面</strong>：<strong>連線</strong> 會在新的瀏覽器視窗開啟桌面。</li>
-<li><strong>Isaac Sim WebRTC</strong>：<strong>連線</strong> 會開啟 <strong>GPU 桌面 → [桌面]</strong> 的檢視器。點一下畫面就能操作。<strong>離開控制</strong> 把鍵盤滑鼠還給瀏覽器，<strong>全螢幕</strong> 填滿螢幕。<strong>畫質</strong> 可以在 <strong>1080p</strong> 與 <strong>720p</strong> 之間切換；用 Wi-Fi 或不在校內、畫面卡時選 720p，切換會重新連線串流。VPN 要保持連線，檢視器顯示「VPN 媒體授權已失效」時，重連 VPN 再重新載入頁面。顯示「影像串流沒有啟動」或「串流已停止」就按 <strong>重試</strong>，一直失敗就刪掉這個桌面重建。</li>
+<li><strong>Isaac Sim WebRTC</strong>：<strong>連線</strong> 會開啟 <strong>GPU Desktop → [桌面]</strong> 的檢視器。點一下畫面就能操作。<strong>離開控制</strong> 把鍵盤滑鼠還給瀏覽器，<strong>全螢幕</strong> 填滿螢幕。<strong>畫質</strong> 可以在 <strong>1080p</strong> 與 <strong>720p</strong> 之間切換；用 Wi-Fi 或不在校內、畫面卡時選 720p，切換會重新連線 stream。VPN 要保持連線，檢視器顯示「VPN 媒體授權已失效」時，重連 VPN 再重新載入頁面。顯示「影像 stream 沒有啟動」或「Stream 已停止」就按 <strong>重試</strong>，一直失敗就刪掉這個桌面重建。</li>
 </ul>
 <p>檢視器開著時，每 2 分鐘會更新一次連線。關掉分頁不會停止桌面。</p>
 <hr />
 <h2 id="_5">存活時間<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <ul>
-<li>一個桌面最多用 <strong>8 小時</strong>；若專案的 <strong>Workspace 最長連續使用時間</strong>（設定分頁）或佇列的執行時間上限更短，就以較短的為準。該列會顯示到期時間。</li>
+<li>一個桌面最多用 <strong>8 小時</strong>；若專案的 <strong>Workspace 最長連續使用時間</strong>（設定分頁）或 queue 的執行時間上限更短，就以較短的為準。該列會顯示到期時間。</li>
 <li>沒人看超過 <strong>30 分鐘</strong> 的桌面會被回收，GPU 讓出來。檢視器分頁開著就算在看。</li>
-<li>到期後只有掛載的儲存空間裡的檔案會留下。重新部署 config file，就有新的桌面。</li>
+<li>到期後只有 mount 的儲存空間裡的檔案會留下。重新 deploy config file，就有新的桌面。</li>
 </ul>
 <hr />
 <h2 id="_6">常見問題<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <details class="question">
-<summary>GPU 桌面頁面是空的。</summary>
-<p>你的專案裡沒有執行中的桌面。部署一個開了 <strong>遠端桌面</strong> 的 config file（見「啟動桌面」）。若頁面顯示專案尚未開放 Remote Desktop，請管理員開啟。</p>
+<summary>GPU Desktop 頁面是空的。</summary>
+<p>你的專案裡沒有執行中的桌面。Deploy 一個開了 <strong>Remote Desktop</strong> 的 config file（見「啟動桌面」）。若頁面顯示專案尚未開放 Remote Desktop，請管理員開啟。</p>
 </details>
 <details class="question">
 <summary>狀態一直是等待中。</summary>
-<p>它在等空出來的 GPU 切片或影像編碼器，有空位就會啟動。100% 保留要等整張卡空出來。</p>
+<p>它在等空出來的 GPU 的一部分或 video encoder，有空位就會啟動。100% 保留要等整張卡空出來。</p>
 </details>
 <details class="question">
 <summary>該列顯示部分可用，是壞了嗎？</summary>
@@ -2395,12 +2395,12 @@
 </details>
 <details class="question">
 <summary>我的檔案在哪？</summary>
-<p>桌面結束後，只有掛載的儲存空間裡的檔案會留下（Isaac Sim 是 <code>/workspace</code>），請存在那裡。
-Isaac Sim 用自己的使用者身分執行，只能修改有群組寫入權限的檔案和資料夾。它建立的檔案都有群組寫入權限，所以工作區也改得動。要讓它改你在工作區建立的檔案或資料夾，先在工作區執行 <code>chmod -R g+w &lt;路徑&gt;</code>。</p>
+<p>桌面結束後，只有 mount 的儲存空間裡的檔案會留下（Isaac Sim 是 <code>/workspace</code>），請存在那裡。
+Isaac Sim 用自己的使用者身分執行，只能修改有群組寫入權限的檔案和資料夾。它建立的檔案都有群組寫入權限，所以 workspace 也改得動。要讓它改你在 workspace 建立的檔案或資料夾，先在 workspace 執行 <code>chmod -R g+w &lt;路徑&gt;</code>。</p>
 </details>
 <details class="question">
 <summary>桌面可以超過 8 小時嗎？</summary>
-<p>不行。到期後重新部署就好；掛的是同一個儲存空間，檔案都還在。</p>
+<p>不行。到期後重新 deploy 就好；掛的是同一個儲存空間，檔案都還在。</p>
 </details>
 
 

@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#gpu" class="md-skip">
+        <a href="#gpu-desktop" class="md-skip">
           跳轉到
         </a>
       
@@ -1332,7 +1332,7 @@
   <a href="#step-3-deploy-and-connect" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 3：部署並連線
+        步驟 3：deploy 並連線
       
     </span>
   </a>
@@ -2250,7 +2250,7 @@
   <a href="#step-3-deploy-and-connect" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 3：部署並連線
+        步驟 3：deploy 並連線
       
     </span>
   </a>
@@ -2310,19 +2310,19 @@
   
 
 
-<h1 id="gpu">在 GPU 桌面看訓練結果<a class="headerlink" href="#gpu" title="Permanent link">&para;</a></h1>
-<p>訓練日誌沒畫成圖之前只是一堆數字，而且檔案在平台上，不在你的筆電裡。GPU 桌面是在瀏覽器開的 Linux 桌面，跑你自己的映像，儲存空間也掛好了。繪圖視窗直接開在平台上，不用把檔案下載回來，也不用設 port forwarding。平台不改你的映像，只在外面包一層桌面，再用一小部分 GPU 把畫面編碼後串流給你。</p>
+<h1 id="gpu-desktop">在 GPU Desktop 看訓練結果<a class="headerlink" href="#gpu-desktop" title="Permanent link">&para;</a></h1>
+<p>訓練 log 沒畫成圖之前只是一堆數字，而且檔案在平台上，不在你的筆電裡。GPU Desktop 是在瀏覽器開的 Linux 桌面，跑你自己的 image，儲存空間也掛好了。繪圖視窗直接開在平台上，不用把檔案下載回來，也不用設 port forwarding。平台不改你的 image，只在外面包一層桌面，再用一小部分 GPU 把畫面編碼後 stream 給你。</p>
 <p>這篇開一個桌面，把<a href="../config-file-ddp/">兩張 GPU 訓練</a>那幾次的結果畫在一起比較。跟著做完，你會有：</p>
 <ul>
-<li>一份用你的映像啟動 Linux 桌面的 config file</li>
+<li>一份用你的 image 啟動 Linux 桌面的 config file</li>
 <li>一個可以互動的 Matplotlib 視窗和一個終端機，都直接讀你的儲存空間</li>
 <li>有新的訓練結果時，隨時能再開一次的桌面</li>
 </ul>
 <h2 id="_1">事前準備<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
-<li>在某個專案有 <strong>管理者</strong> 角色，而且管理員已經幫這個專案開啟 <strong>遠端桌面權限</strong></li>
-<li><a href="../cli-build-image/">從筆電建置自己的映像</a>建好的 <code>ddp-trainer</code> 映像，裡面有桌面視窗需要的 X11 和 Tk 函式庫</li>
-<li><a href="../config-file-ddp/">用 config file 在兩張 GPU 上訓練</a>留下的 TensorBoard 日誌，放在 <code>/workspace/ddp-runs</code></li>
+<li>在某個專案有 <strong>管理者</strong> 角色，而且管理員已經幫這個專案開啟 <strong>Remote Desktop 權限</strong></li>
+<li><a href="../cli-build-image/">從筆電 build 自己的 image</a>建好的 <code>ddp-trainer</code> image，裡面有桌面視窗需要的 X11 和 Tk 函式庫</li>
+<li><a href="../config-file-ddp/">用 config file 在兩張 GPU 上訓練</a>留下的 TensorBoard log，放在 <code>/workspace/ddp-runs</code></li>
 <li>大約 10 分鐘</li>
 </ul>
 <h2 id="_2">會用到什麼<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
@@ -2337,23 +2337,23 @@
 <tbody>
 <tr>
 <td>桌面</td>
-<td>平台，在你的容器旁邊</td>
-<td>畫出螢幕畫面，串流到你的瀏覽器</td>
+<td>平台，在你的 container 旁邊</td>
+<td>畫出螢幕畫面，stream 到你的瀏覽器</td>
 </tr>
 <tr>
-<td>你的容器</td>
+<td>你的 container</td>
 <td>一張 RTX 5090 的 25%</td>
 <td>執行 <code>xterm</code> 和繪圖程式</td>
 </tr>
 <tr>
 <td><code>/workspace</code></td>
 <td>你的儲存空間</td>
-<td>要畫的訓練日誌</td>
+<td>要畫的訓練 log</td>
 </tr>
 </tbody>
 </table>
 <h2 id="step-1-write-the-plotting-script">步驟 1：寫繪圖程式<a class="headerlink" href="#step-1-write-the-plotting-script" title="Permanent link">&para;</a></h2>
-<p>映像裡已經有這支程式，放在 <code>/app/plot_runs.py</code>：</p>
+<p>Image 裡已經有這支程式，放在 <code>/app/plot_runs.py</code>：</p>
 <div class="highlight"><pre><span></span><code><span class="sd">"""Plot every run under a folder of TensorBoard logs in one window.</span>
 
 <span class="sd">Usage: python plot_runs.py /workspace/ddp-runs</span>
@@ -2388,7 +2388,7 @@
 </code></pre></div>
 <p>它會讀你指定路徑底下每一次訓練的資料夾，畫出測試準確率、每秒張數和訓練 loss，每次訓練一條線。</p>
 <h2 id="step-2-write-the-config-file">步驟 2：寫 config file<a class="headerlink" href="#step-2-write-the-config-file" title="Permanent link">&para;</a></h2>
-<p>打開 <strong>專案 → [你的專案] → 配置</strong>，按 <strong>新增檔案</strong>，貼上下面的內容，存成 <code>results-desktop.yaml</code>：</p>
+<p>打開 <strong>專案 → [你的專案] → Config</strong>，按 <strong>新增檔案</strong>，貼上下面的內容，存成 <code>results-desktop.yaml</code>：</p>
 <div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Pod</span>
 <span class="nt">metadata</span><span class="p">:</span>
@@ -2424,26 +2424,26 @@
 <span class="w">  </span><span class="nt">gpuPercentage</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">25</span>
 <span class="w">  </span><span class="nt">bitrateProfile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">economy</span>
 </code></pre></div>
-<p>① <code>RemoteDesktopPolicy</code> 這一段，就是在 <strong>資源精靈</strong> 打開容器下方的 <strong>遠端桌面</strong> 開關後它寫進去的內容：選 GPU 型號、一張卡的 25%，以及 <strong>Economy</strong> 畫質（1600×900、30 fps）。
-② 容器本身不要求 GPU，GPU 由桌面欄位處理。
-③ 指令先等桌面的 X display 就緒，再開終端機和繪圖視窗，最後讓容器持續執行。少了 <code>sleep infinity</code>，一關掉繪圖視窗，桌面就跟著結束。</p>
-<h2 id="step-3-deploy-and-connect">步驟 3：部署並連線<a class="headerlink" href="#step-3-deploy-and-connect" title="Permanent link">&para;</a></h2>
-<p>在版本列按 <strong>部署</strong>，選一個佇列。打開 <strong>左側選單 → 工作區 → GPU 桌面</strong>，這次部署後 30 秒，那一列就變成 <strong>可連線</strong>，而且用的是硬體編碼。</p>
+<p>① <code>RemoteDesktopPolicy</code> 這一段，就是在 <strong>Resource Wizard</strong> 打開 container 下方的 <strong>Remote Desktop</strong> 開關後它寫進去的內容：選 GPU 型號、一張卡的 25%，以及 <strong>Economy</strong> 畫質（1600×900、30 fps）。
+② container 本身不要求 GPU，GPU 由桌面欄位處理。
+③ 指令先等桌面的 X display 就緒，再開終端機和繪圖視窗，最後讓 container 持續執行。少了 <code>sleep infinity</code>，一關掉繪圖視窗，桌面就跟著結束。</p>
+<h2 id="step-3-deploy-and-connect">步驟 3：deploy 並連線<a class="headerlink" href="#step-3-deploy-and-connect" title="Permanent link">&para;</a></h2>
+<p>在版本列按 <strong>Deploy</strong>，選一個 queue。打開 <strong>左側選單 → Workspace → GPU Desktop</strong>，這次 deploy 後 30 秒，那一列就變成 <strong>可連線</strong>，而且用的是硬體編碼。</p>
 <p>按 <strong>連線</strong>，桌面會在新的瀏覽器視窗打開：</p>
-<p><img alt="GPU 桌面裡的三張圖：一張 GPU 和兩張 GPU 訓練的測試準確率、每秒張數和訓練 loss" src="../../../assets/use-cases/results-desktop.png" /></p>
-<p>繪圖視窗就是一般的 Matplotlib 視窗，可以用工具列放大、拖曳，或把圖存成 PNG 放進 <code>/workspace</code>。後面的 <code>xterm</code> 是你映像裡的 shell，儲存空間一樣在 <code>/workspace</code>。</p>
+<p><img alt="GPU Desktop 裡的三張圖：一張 GPU 和兩張 GPU 訓練的測試準確率、每秒張數和訓練 loss" src="../../../assets/use-cases/results-desktop.png" /></p>
+<p>繪圖視窗就是一般的 Matplotlib 視窗，可以用工具列放大、拖曳，或把圖存成 PNG 放進 <code>/workspace</code>。後面的 <code>xterm</code> 是你 image 裡的 shell，儲存空間一樣在 <code>/workspace</code>。</p>
 <h2 id="step-4-end-the-desktop">步驟 4：結束桌面<a class="headerlink" href="#step-4-end-the-desktop" title="Permanent link">&para;</a></h2>
-<p>桌面最多開 8 小時；連續 30 分鐘沒人看，平台就會收回。想馬上把 GPU 還回去，就在 config file 刪掉這個執行個體。存在 <code>/workspace</code> 的檔案都會留著。</p>
+<p>桌面最多開 8 小時；連續 30 分鐘沒人看，平台就會收回。想馬上把 GPU 還回去，就在 config file 刪掉這個 instance。存在 <code>/workspace</code> 的檔案都會留著。</p>
 <h2 id="_3">成果<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>你在瀏覽器裡、資料旁邊，用四分之一張 GPU 打開了自己的映像。換成別的工具：</p>
+<p>你在瀏覽器裡、資料旁邊，用四分之一張 GPU 打開了自己的 image。換成別的工具：</p>
 <ul>
-<li>把指令換成你的圖形介面程式，並在建置映像時就裝好它，桌面裡沒辦法 <code>apt-get install</code>。</li>
-<li>3D 這類比較重的工作選 <strong>50% GPU</strong> 以上。在校內選 <strong>Default</strong> 畫面較清楚，選 <strong>High motion</strong> 動作較順。</li>
+<li>把指令換成你的圖形介面程式，並在 build image 時就裝好，桌面裡沒辦法 <code>apt-get install</code>。</li>
+<li>3D 這類比較吃 GPU 的應用選 <strong>50% GPU</strong> 以上。在校內選 <strong>Default</strong> 畫面較清楚，選 <strong>High motion</strong> 動作較順。</li>
 <li>把 <code>{{userVolume}}</code> 換成群組儲存空間，就能看實驗室共用的結果。</li>
 </ul>
 <h2 id="_4">延伸閱讀<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../../user-guide/desktops/">GPU 桌面</a>：欄位、狀態、使用時限</li>
+<li><a href="../../user-guide/desktops/">GPU Desktop</a>：欄位、狀態、使用時限</li>
 <li><a href="https://matplotlib.org/stable/users/explain/figure/interactive.html">Matplotlib 互動式圖表（英文）</a></li>
 </ul>
 

@@ -1514,10 +1514,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#image" class="md-nav__link">
     <span class="md-ellipsis">
       
-        映像、軟體授權與對外服務
+        Image、軟體授權與對外服務
       
     </span>
   </a>
@@ -1525,7 +1525,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         有疑問時
@@ -2200,10 +2200,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_5" class="md-nav__link">
+  <a href="#image" class="md-nav__link">
     <span class="md-ellipsis">
       
-        映像、軟體授權與對外服務
+        Image、軟體授權與對外服務
       
     </span>
   </a>
@@ -2211,7 +2211,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_6" class="md-nav__link">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         有疑問時
@@ -2246,11 +2246,11 @@
 <hr />
 <h2 id="_2">帳號與存取安全<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ol>
-<li>帳號限本人使用。不要把帳號、密碼、API token、VPN 設定檔或金鑰給任何人，包含同實驗室的人、同組同學和助教。</li>
+<li>帳號限本人使用。不要把帳號、密碼、API token、VPN config file 或 key 給任何人，包含同實驗室的人、同組同學和助教。</li>
 <li>別人要用資源，請管理員幫他開帳號，或把他加進你的專案或群組，不要共用登入。</li>
 <li>密碼至少 8 個字元，不要和其他服務用同一組。你不能自己重設，忘記就找管理員，新密碼 VPN 也能用。</li>
-<li>API token 等於密碼，不要寫進程式碼、Notebook、映像檔或 Git 儲存庫。不用的 token 到 <strong>設定</strong> 撤銷。</li>
-<li>登入失敗 5 次會鎖 15 分鐘。不要寫腳本反覆試登入。</li>
+<li>API token 等於密碼，不要寫進程式碼、Notebook、image 或 Git 儲存庫。不用的 token 到 <strong>設定</strong> 撤銷。</li>
+<li>登入失敗 5 次會鎖 15 分鐘。不要寫 script 反覆試登入。</li>
 <li>只透過 VPN 和 <code>cscc.nthu.edu.tw</code> 的網址使用平台，不要繞過 VPN 或直連其他內部網址、IP。</li>
 <li>不要冒用別人的身分送申請，也不要動和你無關的專案或群組。</li>
 <li>密碼可能外洩、看到不是你的資料，或收到不是你本人登入的通知時，馬上改密碼並通知管理員。</li>
@@ -2259,42 +2259,42 @@
 <hr />
 <h2 id="_3">運算資源使用<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ol>
-<li>資源供教學與研究使用。不要拿來挖礦、破解密碼、當跳板或代理，也不要提供商業服務。</li>
-<li>工作區用完就刪掉，不要佔著 GPU 空轉。閒置超過列表下方標示的時間，平台會自動停止工作區。</li>
-<li>GPU 桌面最多用 8 小時，30 分鐘沒人用，平台就會回收。回收後，只有已掛載儲存空間裡的檔案會留下。</li>
-<li>一個 GPU 時數是一張 GPU 跑一小時，只用到部分張數就按比例算。額度用完後，平台會擋下新的 GPU 任務和工作區，執行中的工作不受影響。</li>
-<li>GPU claim 一建立就佔配額，即使沒有工作在用。不用的請刪掉。</li>
+<li>資源供教學與研究使用。不要拿來挖礦、破解密碼、當跳板或 proxy，也不要提供商業服務。</li>
+<li>Workspace 用完就刪掉，不要佔著 GPU 空轉。閒置超過列表下方標示的時間，平台會自動停止 workspace。</li>
+<li>GPU Desktop 最多用 8 小時，30 分鐘沒人用，平台就會回收。回收後，只有已 mount 儲存空間裡的檔案會留下。</li>
+<li>一個 GPU 時數是一張 GPU 跑一小時，只用到部分張數就按比例算。額度用完後，平台會擋下新的 GPU job 和 workspace，執行中的 job 不受影響。</li>
+<li>GPU claim 一建立就佔 quota，即使沒有 job 在用。不用的請刪掉。</li>
 <li>只申請你真正需要的 GPU 數量和型號。</li>
-<li>用可搶佔的佇列，優先級更高的工作可能會停掉你的工作區。進度存到已掛載的儲存空間，讓訓練能接著跑。</li>
-<li>不要繞過配額、時間上限或排程規則，例如用自動重啟腳本，或假裝有人在用來躲過閒置停止。</li>
-<li>需要超出配額的資源，到 <strong>申請</strong> 送資源申請。</li>
+<li>用 preemptible 的 queue，priority 更高的 job 可能會停掉你的 workspace。進度存到已 mount 的儲存空間，讓訓練能接著跑。</li>
+<li>不要繞過 quota、時間上限或排程規則，例如用自動重啟 script，或假裝有人在用來躲過閒置停止。</li>
+<li>需要超出 quota 的資源，到 <strong>申請</strong> 送資源申請。</li>
 </ol>
 <hr />
 <h2 id="_4">儲存與資料<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <ol>
-<li>只有已掛載的儲存空間會留著：個人儲存空間在 <code>/home/&lt;你的帳號&gt;</code>，群組儲存空間在 <code>/mnt/shared/&lt;儲存空間名稱&gt;</code>。放在其他位置的檔案，工作區停止或刪除後就沒了。</li>
+<li>只有已 mount 的儲存空間會留著：個人儲存空間在 <code>/home/&lt;你的帳號&gt;</code>，群組儲存空間在 <code>/mnt/shared/&lt;儲存空間名稱&gt;</code>。放在其他位置的檔案，workspace 停止或刪除後就沒了。</li>
 <li>平台儲存空間沒有備份，重要資料自己另外備份。</li>
-<li>不要超出配額。用量長條變琥珀色（70%）或紅色（90%）時，先清掉暫存檔、資料集副本和舊的 checkpoint，還是不夠再申請擴充。</li>
+<li>不要超出 quota。用量長條變琥珀色（70%）或紅色（90%）時，先清掉暫存檔、資料集副本和舊的 checkpoint，還是不夠再申請擴充。</li>
 <li>不要存與教學研究無關的檔案，例如私人影音、個人備份、盜版軟體或來路不明的資料集。</li>
 <li>群組儲存空間大家共用。只動自己的資料夾，不要改或刪別人的檔案。離開群組後，就不能再用那個空間。</li>
-<li>個資、未公開的資料集或需保密的資料，放上來之前要先確認授權和相關規定，並取得指導老師同意。這類資料不要放進群組儲存空間或映像檔。</li>
-<li>超過 500 MB 的檔案，請在工作區裡用 <code>wget</code>、<code>curl</code> 或 <code>rclone</code> 下載，不要用瀏覽器上傳。</li>
+<li>個資、未公開的資料集或需保密的資料，放上來之前要先確認授權和相關規定，並取得指導老師同意。這類資料不要放進群組儲存空間或 image。</li>
+<li>超過 500 MB 的檔案，請在 workspace 裡用 <code>wget</code>、<code>curl</code> 或 <code>rclone</code> 下載，不要用瀏覽器上傳。</li>
 <li>儲存空間刪除後救不回來。離開平台前，先把資料搬走。</li>
 </ol>
 <hr />
-<h2 id="_5">映像、軟體授權與對外服務<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h2 id="image">Image、軟體授權與對外服務<a class="headerlink" href="#image" title="Permanent link">&para;</a></h2>
 <ol>
-<li>只用可信來源的映像。平台會自動掃描映像，只有裡面的套件不適合在這裡執行時才會擋下，工作會以「blocked by the platform」失敗；container 內其他已知弱點不會擋。</li>
+<li>只用可信來源的 image。平台會自動掃描 image，只有裡面的套件不適合在這裡執行時才會擋下，job 會以「blocked by the platform」失敗；container 內其他已知弱點不會擋。</li>
 <li>用到的軟體、模型權重和資料集，都要遵守它們的授權。不要安裝或散布盜版與破解軟體。</li>
-<li>你自己建的映像檔，不要放帳號、密碼、token、金鑰或沒有授權的資料。</li>
-<li>專案建的映像只有這個專案能用。</li>
-<li>不要在平台上架設沒經核准的對外服務，例如公開網站、檔案分享和代理節點。</li>
-<li>不要掃描、探測或攻擊平台內外的任何主機與服務，別人的工作區也不行。</li>
-<li>不要繞過或關掉平台的安全機制和日誌。</li>
+<li>你自己建的 image，不要放帳號、密碼、token、key 或沒有授權的資料。</li>
+<li>專案建的 image 只有這個專案能用。</li>
+<li>不要在平台上架設沒經核准的對外服務，例如公開網站、檔案分享和 proxy node。</li>
+<li>不要掃描、探測或攻擊平台內外的任何主機與服務，別人的 workspace 也不行。</li>
+<li>不要繞過或關掉平台的安全機制和 log。</li>
 <li>發表研究成果時，依所屬單位的規定標註使用了本平台的運算資源。</li>
 </ol>
 <hr />
-<h2 id="_6">有疑問時<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h2 id="_5">有疑問時<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>規範沒寫到的情況，到 <strong>申請</strong> 送問題回報，或直接問管理員。</p>
 
 

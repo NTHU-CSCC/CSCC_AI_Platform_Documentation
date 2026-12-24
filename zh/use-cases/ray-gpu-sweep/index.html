@@ -960,10 +960,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3" class="md-nav__link">
+  <a href="#3-job" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 3：送出工作
+        步驟 3：送出 job
       
     </span>
   </a>
@@ -982,10 +982,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5" class="md-nav__link">
+  <a href="#5-session" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 5：結束工作階段
+        步驟 5：結束 session
       
     </span>
   </a>
@@ -2258,10 +2258,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3" class="md-nav__link">
+  <a href="#3-job" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 3：送出工作
+        步驟 3：送出 job
       
     </span>
   </a>
@@ -2280,10 +2280,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5" class="md-nav__link">
+  <a href="#5-session" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 5：結束工作階段
+        步驟 5：結束 session
       
     </span>
   </a>
@@ -2333,8 +2333,8 @@
 
 
 <h1 id="ray-gpu">用 Ray 在多張 GPU 上搜尋參數<a class="headerlink" href="#ray-gpu" title="Permanent link">&para;</a></h1>
-<p>在工作區裡一組一組試超參數，八組試完，一張 GPU 就被佔掉好幾個小時。改用 Ray 工作，在筆電上一次送出八組，平台會讓每張 GPU 各跑一組。下面這次實測用兩張 RTX 5090，八組 17 秒就跑完。</p>
-<p>這篇用兩張 GPU 搜尋學習率和 L2 正則化強度。跟著做完，你會有：</p>
+<p>在 workspace 裡一組一組試超參數，八組試完，一張 GPU 就被佔掉好幾個小時。改用 Ray job，在筆電上一次送出八組，平台會讓每張 GPU 各跑一組。下面這次實測用兩張 RTX 5090，八組 17 秒就跑完。</p>
+<p>這篇用兩張 GPU 搜尋學習率和 L2 regularization 強度。跟著做完，你會有：</p>
 <ul>
 <li>一支 Ray Tune 程式，每組參數各用一張 GPU</li>
 <li>在筆電送出、在平台上執行的參數搜尋</li>
@@ -2344,7 +2344,7 @@
 <ul>
 <li>連得上 VPN，是某個專案的成員，也已經有 API token（在<a href="../../user-guide/settings/#api-tokens-and-cli">設定</a>建立）</li>
 <li>筆電裝了 Python 3.10 以上</li>
-<li>專案裡有一個能用 2 張 GPU 的佇列</li>
+<li>專案裡有一個能用 2 張 GPU 的 queue</li>
 <li>大約 10 分鐘</li>
 </ul>
 <h2 id="_2">會用到什麼<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
@@ -2360,10 +2360,10 @@
 <tr>
 <td><code>ray</code> 指令</td>
 <td>你的筆電</td>
-<td>上傳資料夾、送出工作、把輸出印回來</td>
+<td>上傳資料夾、送出 job、把輸出印回來</td>
 </tr>
 <tr>
-<td>Ray 工作階段</td>
+<td>Ray session</td>
 <td>平台</td>
 <td>第一次送出時開起來，閒置 30 分鐘或到最長時限就關掉</td>
 </tr>
@@ -2375,21 +2375,21 @@
 <tr>
 <td><code>ray-results/</code></td>
 <td>你的儲存空間</td>
-<td>每組的參數和每個 epoch 的指標</td>
+<td>每組的參數和每個 epoch 的 metric</td>
 </tr>
 </tbody>
 </table>
 <h2 id="step-1-set-up-your-laptop">步驟 1：設定筆電<a class="headerlink" href="#step-1-set-up-your-laptop" title="Permanent link">&para;</a></h2>
-<p>先裝 Ray。到<a href="../../user-guide/settings/#downloads">設定 → 安全性 → 下載</a>下載 <strong>根憑證</strong>，讓 Ray 信任平台，再用環境變數寫好要用多少資源。每一行在做什麼，<a href="../../user-guide/ray/#submit-a-job">提交工作</a>有說明。</p>
+<p>先裝 Ray。到<a href="../../user-guide/settings/#downloads">設定 → 安全性 → 下載</a>下載 <strong>Root CA certificate</strong>，讓 Ray 信任平台，再用 environment variable 寫好要用多少資源。每一行在做什麼，<a href="../../user-guide/ray/#submit-a-job">送出 job</a>有說明。</p>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"ray[default]==2.58.0"</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">REQUESTS_CA_BUNDLE</span><span class="o">=</span>~/Downloads/cscc-root-ca.pem
 <span class="nb">export</span><span class="w"> </span><span class="nv">SSL_CERT_FILE</span><span class="o">=</span>~/Downloads/cscc-root-ca.pem
 <span class="nb">export</span><span class="w"> </span><span class="nv">RAY_JOB_HEADERS</span><span class="o">=</span><span class="s1">'{"Authorization":"Bearer cscc_xxx","X-CSCC-GPUs":"2","X-CSCC-Queue":"&lt;queue&gt;"}'</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">RAY_ADDRESS</span><span class="o">=</span>https://api.cscc.nthu.edu.tw/api/v1/projects/&lt;project<span class="w"> </span>id&gt;/ray
 </code></pre></div>
-<p>設好 <code>RAY_ADDRESS</code> 之後，<code>ray job</code> 就不用每次加 <code>--address</code>。如果你的方案和佇列有不只一種 GPU 型號，標頭要再加 <code>"X-CSCC-GPU-Model":"&lt;型號&gt;"</code> 指定。</p>
+<p>設好 <code>RAY_ADDRESS</code> 之後，<code>ray job</code> 就不用每次加 <code>--address</code>。如果你的 plan 和 queue 有不只一種 GPU 型號，header 要再加 <code>"X-CSCC-GPU-Model":"&lt;型號&gt;"</code> 指定。</p>
 <h2 id="2">步驟 2：寫參數搜尋程式<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
-<p>平台的 Ray 映像有 NumPy、CuPy、pandas、Ray Tune 和 Ray Data，但沒有 PyTorch，所以這裡用 CuPy 寫一個邏輯斯迴歸（logistic regression）。開一個空資料夾，把下面的程式存成 <code>sweep.py</code>：</p>
+<p>平台的 Ray image 有 NumPy、CuPy、pandas、Ray Tune 和 Ray Data，但沒有 PyTorch，所以這裡用 CuPy 寫一個 logistic regression 模型。開一個空資料夾，把下面的程式存成 <code>sweep.py</code>：</p>
 <div class="highlight"><pre><span></span><code><span class="sd">"""Sweep learning rate and L2 strength for a logistic-regression model on GPU.</span>
 
 <span class="sd">Each trial trains on one GPU with CuPy; Ray Tune runs one trial per GPU worker.</span>
@@ -2442,13 +2442,13 @@
     <span class="nb">print</span><span class="p">(</span><span class="s2">"best:"</span><span class="p">,</span> <span class="n">results</span><span class="o">.</span><span class="n">get_best_result</span><span class="p">()</span><span class="o">.</span><span class="n">config</span><span class="p">)</span>
 </code></pre></div>
 <p>① <code>tune.with_resources(train, {"gpu": 1})</code>：每組佔一張 GPU，所以有幾組在跑，Ray 就開幾個 worker。
-② <code>storage_path=args.out</code>：結果一定要寫進儲存空間。叢集關掉時，它自己的磁碟會一起清掉。</p>
-<h2 id="3">步驟 3：送出工作<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+② <code>storage_path=args.out</code>：結果一定要寫進儲存空間。Cluster 關掉時，它自己的磁碟會一起清掉。</p>
+<h2 id="3-job">步驟 3：送出 job<a class="headerlink" href="#3-job" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>ray<span class="w"> </span>job<span class="w"> </span>submit<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--working-dir<span class="w"> </span>.<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--<span class="w"> </span>python<span class="w"> </span>sweep.py<span class="w"> </span>--out<span class="w"> </span>/home/&lt;你的使用者名稱&gt;/ray-results
 </code></pre></div>
-<p>這次送出後 17 秒，工作階段就開好了，慢的時候要等到一分鐘左右。之後指令會持續印出輸出，直到工作結束。</p>
+<p>這次送出後 17 秒，session 就開好了，慢的時候要等到一分鐘左右。之後指令會持續印出輸出，直到 job 結束。</p>
 <h2 id="4">步驟 4：看結果<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>Trial status: 8 TERMINATED
 Current time: 2026-10-03 00:51:44. Total running time: 17s
@@ -2481,7 +2481,7 @@ Job 'raysubmit_71nNXy53QVGeXzrW' succeeded
 ------------------------------------------
 </code></pre></div>
 <ul>
-<li>每張 GPU 跑的第一組要先編譯 CuPy 的 GPU 程式，所以花了 7.5 秒左右，之後每組都不到 0.7 秒。</li>
+<li>每張 GPU 跑的第一組要先編譯 CuPy 的 GPU kernel，所以花了 7.5 秒左右，之後每組都不到 0.7 秒。</li>
 <li>最好的是 <code>lr=5.0</code>、不加 L2，驗證準確率 99.0%。</li>
 </ul>
 <p>每一組在 <code>/home/&lt;你的使用者名稱&gt;/ray-results/lr-l2-sweep/</code> 底下都有自己的資料夾：</p>
@@ -2491,21 +2491,21 @@ Job 'raysubmit_71nNXy53QVGeXzrW' succeeded
 ├── result.json      同樣的紀錄，JSON 格式
 └── events.out.tfevents.*   TensorBoard 可以直接讀
 </code></pre></div>
-<h2 id="5">步驟 5：結束工作階段<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
-<p>連續 30 分鐘沒有送新工作，工作階段會自動結束。想馬上把 GPU 還回去，打開專案的 <strong>Ray</strong> 分頁，在 <strong>Ray 工作階段</strong> 按 <strong>結束工作階段</strong>。儲存空間裡的檔案都會留著。</p>
+<h2 id="5-session">步驟 5：結束 session<a class="headerlink" href="#5-session" title="Permanent link">&para;</a></h2>
+<p>連續 30 分鐘沒有送新 job，session 會自動結束。想馬上把 GPU 還回去，打開專案的 <strong>Ray</strong> 分頁，在 <strong>Ray session</strong> 按 <strong>結束 session</strong>。儲存空間裡的檔案都會留著。</p>
 <h2 id="_3">成果<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>現在你在筆電上改程式，就能丟到平台用兩張 GPU 同時跑，結果都留在儲存空間。換成你自己的實驗：</p>
 <ul>
 <li>把 <code>make_data</code> 和 <code>train</code> 裡的迴圈換成你的模型，<code>tune.report</code> 那行要留著。</li>
-<li>想同時跑更多組，就調高 <code>X-CSCC-GPUs</code>（最多 10），然後結束目前的工作階段，下次送出才會套用。</li>
+<li>想同時跑更多組，就調高 <code>X-CSCC-GPUs</code>（最多 10），然後結束目前的 session，下次送出才會套用。</li>
 <li>資料放在儲存空間，程式直接讀。把資料夾寫進 <code>.gitignore</code>，它就不會跟著上傳（上傳上限 500 MiB）。</li>
 <li>需要 PyTorch，到 <strong>申請</strong> 頁提出（<a href="../../user-guide/ray/#what-goes-in-the-upload-and-what-goes-in-the-image">細節</a>）。</li>
 </ul>
 <h2 id="_4">延伸閱讀<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../../user-guide/ray/">Ray 工作</a>：標頭、配額、錯誤訊息</li>
+<li><a href="../../user-guide/ray/">Ray job</a>：header、quota、錯誤訊息</li>
 <li><a href="https://docs.ray.io/en/latest/tune/key-concepts.html">Ray Tune 核心概念（英文）</a></li>
-<li><a href="https://docs.cupy.dev/en/stable/reference/environment.html">CuPy 環境變數（英文）</a></li>
+<li><a href="https://docs.cupy.dev/en/stable/reference/environment.html">CuPy environment variable（英文）</a></li>
 </ul>
 
 

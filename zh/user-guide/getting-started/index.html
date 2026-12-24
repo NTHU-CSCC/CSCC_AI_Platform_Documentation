@@ -1500,7 +1500,7 @@
   <a href="#4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 4 — 瀏覽首頁儀表板
+        步驟 4 — 瀏覽首頁
       
     </span>
   </a>
@@ -1519,10 +1519,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6" class="md-nav__link">
+  <a href="#6-workspace" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 6 — 啟動你的第一個工作區
+        步驟 6 — 啟動你的第一個 workspace
       
     </span>
   </a>
@@ -1552,10 +1552,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#container" class="md-nav__link">
     <span class="md-ellipsis">
       
-        執行自己的容器
+        執行自己的 container
       
     </span>
   </a>
@@ -1563,7 +1563,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         常見問題
@@ -2280,7 +2280,7 @@
   <a href="#4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 4 — 瀏覽首頁儀表板
+        步驟 4 — 瀏覽首頁
       
     </span>
   </a>
@@ -2299,10 +2299,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#6" class="md-nav__link">
+  <a href="#6-workspace" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 6 — 啟動你的第一個工作區
+        步驟 6 — 啟動你的第一個 workspace
       
     </span>
   </a>
@@ -2332,10 +2332,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_3" class="md-nav__link">
+  <a href="#container" class="md-nav__link">
     <span class="md-ellipsis">
       
-        執行自己的容器
+        執行自己的 container
       
     </span>
   </a>
@@ -2343,7 +2343,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#_4" class="md-nav__link">
+  <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
         常見問題
@@ -2401,7 +2401,7 @@
 </table>
 <div class="admonition warning">
 <p class="admonition-title">需要 VPN</p>
-<p>平台在內網。先連 VPN，不然儀表板網址打不開。</p>
+<p>平台在內網。先連 VPN，不然 dashboard 網址打不開。</p>
 </div>
 <hr />
 <h2 id="1-vpn">步驟 1 — 安裝 VPN 軟體<a class="headerlink" href="#1-vpn" title="Permanent link">&para;</a></h2>
@@ -2434,9 +2434,9 @@
 <hr />
 <h2 id="2-vpn">步驟 2 — 連線 VPN<a class="headerlink" href="#2-vpn" title="Permanent link">&para;</a></h2>
 <ol>
-<li>使用帳號信附的 VPN 設定檔（<code>Platform-VPN.ovpn</code>），或跟管理員拿。</li>
+<li>使用帳號信附的 VPN config file（<code>Platform-VPN.ovpn</code>），或跟管理員拿。</li>
 <li>匯入 VPN 軟體：<ul>
-<li><strong>Windows / macOS 圖形介面：</strong> 把 <code>.ovpn</code> 檔拖進軟體視窗，或用「匯入設定檔」。</li>
+<li><strong>Windows / macOS 圖形介面：</strong> 把 <code>.ovpn</code> 檔拖進軟體視窗，或用「匯入 config file」。</li>
 <li><strong>Linux CLI：</strong> <code>sudo openvpn --config Platform-VPN.ovpn</code></li>
 </ul>
 </li>
@@ -2483,62 +2483,28 @@
 <p>看不清楚就點圖片 <strong>重新整理</strong>。</p>
 </div>
 <hr />
-<h2 id="4">步驟 4 — 瀏覽首頁儀表板<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
-<p>登入後進到 <strong>首頁儀表板</strong>，元件說明見<a href="../home-dashboard/">首頁儀表板</a>。</p>
-<table>
-<thead>
-<tr>
-<th>元件</th>
-<th>顯示內容</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>平台剩餘 GPU</strong></td>
-<td>全平台可用和已分配的 GPU 單位</td>
-</tr>
-<tr>
-<td><strong>GPU Cluster Status</strong></td>
-<td>每張 GPU 現在用了多少，機器名稱不顯示</td>
-</tr>
-<tr>
-<td>專案數（標題列）</td>
-<td>你所屬的專案數，以及其中有計畫的有幾個</td>
-</tr>
-<tr>
-<td><strong>資源使用歷史</strong></td>
-<td>每個有計畫的專案，配額用了多少</td>
-</tr>
-<tr>
-<td><strong>最近活動</strong></td>
-<td>你最近送出的申請</td>
-</tr>
-<tr>
-<td><strong>我的 GPU 任務</strong></td>
-<td>你執行中的 GPU 任務，含 GPU 比例、記憶體與執行時間</td>
-</tr>
-</tbody>
-</table>
-<p><img alt="首頁儀表板概覽" src="../../../assets/screenshots/home-dashboard-overview.png" />
-<em>圖 2：首頁儀表板，顯示專案時段、空閒 GPU 與我的 GPU 工作。</em></p>
+<h2 id="4">步驟 4 — 瀏覽首頁<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<p>登入後進到 <strong>首頁</strong>，可以看到什麼時候能用 GPU、現在有哪些 GPU 空著，以及你執行中和等待中的 job。各區塊的說明見<a href="../home-dashboard/">首頁</a>。</p>
+<p><img alt="首頁概覽" src="../../../assets/screenshots/home-dashboard-overview.png" />
+<em>圖 2：首頁，顯示專案時段、空閒 GPU 與我的 GPU job。</em></p>
 <hr />
 <h2 id="5">步驟 5 — 檢查你的專案<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <ol>
-<li>點左側選單 <strong>專案</strong>（工作區區塊）。</li>
+<li>點左側選單 <strong>專案</strong>（Workspace 區塊）。</li>
 <li>找到你的 <strong>個人專案</strong>。名稱跟你的使用者名稱一樣，每個帳號都有一個。</li>
-<li>點專案卡片，查看 <strong>配額</strong>（GPU、CPU、記憶體上限）和 <strong>成員</strong>。</li>
+<li>點專案卡片，查看 <strong>Quota</strong>（GPU、CPU、memory 上限）和 <strong>成員</strong>。</li>
 </ol>
 <p><img alt="專案列表" src="../../../assets/screenshots/projects-list.png" />
-<em>圖 3：專案頁面，顯示含配額摘要的個人專案卡片。</em></p>
+<em>圖 3：專案頁面，顯示含 quota 摘要的個人專案卡片。</em></p>
 <div class="admonition info">
 <p class="admonition-title">看不到專案？</p>
 <p>請管理員把你加進專案或群組，或請他確認帳號設定好了。</p>
 </div>
 <hr />
-<h2 id="6">步驟 6 — 啟動你的第一個工作區<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6-workspace">步驟 6 — 啟動你的第一個 workspace<a class="headerlink" href="#6-workspace" title="Permanent link">&para;</a></h2>
 <ol>
-<li>點左側選單 <strong>工作區</strong>。</li>
-<li>點 <strong>新工作區</strong>。</li>
+<li>點左側選單 <strong>Workspace</strong>。</li>
+<li>點 <strong>新 workspace</strong>。</li>
 <li>填啟動表單：</li>
 </ol>
 <table>
@@ -2558,15 +2524,15 @@
 <td>JupyterLab 或 VS Code</td>
 </tr>
 <tr>
-<td><strong>映像</strong></td>
-<td>平台提供的映像之一：Base Notebook、PyTorch、TensorFlow、CUDA Dev，或「(Root)」版本</td>
+<td><strong>Image</strong></td>
+<td>平台提供的 image 之一：Base Notebook、PyTorch、TensorFlow、CUDA Dev，或「(Root)」版本</td>
 </tr>
 <tr>
 <td><strong>CPU</strong></td>
 <td>CPU 核心數，例如 2</td>
 </tr>
 <tr>
-<td><strong>記憶體</strong></td>
+<td><strong>Memory</strong></td>
 <td>RAM 大小（GB），例如 8</td>
 </tr>
 <tr>
@@ -2574,15 +2540,15 @@
 <td>GPU 數量</td>
 </tr>
 <tr>
-<td><strong>算力額度 (%)</strong></td>
+<td><strong>Compute quota (%)</strong></td>
 <td>每張 GPU 分你多少：25% 是四分之一張，100% 是一整張</td>
 </tr>
 <tr>
-<td><strong>GPU 記憶體額度 (%)</strong></td>
-<td>GPU 記憶體分你多少；維持 <strong>跟隨算力</strong> 就跟算力額度一樣</td>
+<td><strong>VRAM quota (%)</strong></td>
+<td>VRAM 分你多少；維持 <strong>與 compute quota 相同</strong> 就跟 compute quota 一樣</td>
 </tr>
 <tr>
-<td><strong>儲存磁碟區</strong></td>
+<td><strong>Storage volume</strong></td>
 <td>勾選要用的儲存空間。個人儲存掛在 <code>/home/&lt;你的帳號&gt;</code>，群組儲存空間掛在 <code>/mnt/shared/&lt;儲存空間名稱&gt;</code></td>
 </tr>
 </tbody>
@@ -2590,16 +2556,16 @@
 <ol>
 <li>點 <strong>啟動</strong>。</li>
 <li>等狀態從 <strong>啟動中</strong>（黃色）變成 <strong>執行中</strong>（綠色）。</li>
-<li>點 <strong>開啟</strong>，工作區會開在新分頁。</li>
+<li>點 <strong>開啟</strong>，workspace 會開在新分頁。</li>
 </ol>
-<p><img alt="新增工作區表單" src="../../../assets/screenshots/workspace-new-form.png" />
-<em>圖 4：工作區建立表單，包含專案、IDE 類型和資源欄位。</em></p>
+<p><img alt="新增 workspace 表單" src="../../../assets/screenshots/workspace-new-form.png" />
+<em>圖 4：workspace 建立表單，包含專案、IDE 類型和資源欄位。</em></p>
 <div class="admonition warning">
-<p class="admonition-title">工作區無法啟動？</p>
+<p class="admonition-title">Workspace 無法啟動？</p>
 <ul>
-<li>確認專案的 <strong>配額</strong> 還有剩。</li>
-<li>問管理員專案的 <strong>計畫時段</strong> 現在有沒有開放。</li>
-<li>GPU 映像第一次啟動比較久，等一下。</li>
+<li>確認專案的 <strong>Quota</strong> 還有剩。</li>
+<li>問管理員專案的 <strong>Plan 的開放時段</strong> 現在有沒有開放。</li>
+<li>GPU image 第一次啟動比較久，等一下。</li>
 </ul>
 </div>
 <hr />
@@ -2608,7 +2574,7 @@
 <li>點左側選單 <strong>儲存</strong>（資源區塊），會開在 <strong>個人儲存</strong> 分頁。</li>
 <li>點 <strong>啟動 FileBrowser</strong>。</li>
 <li>點 <strong>開啟 FileBrowser</strong>，在新開的視窗上傳、下載、重新命名和整理檔案。</li>
-<li>這裡的檔案不會因工作區停止而消失。用完點 <strong>停止 FileBrowser</strong>。</li>
+<li>這裡的檔案不會因 workspace 停止而消失。用完點 <strong>停止 FileBrowser</strong>。</li>
 </ol>
 <p><img alt="儲存瀏覽器" src="../../../assets/screenshots/storage-browser.png" />
 <em>圖 5：FileBrowser 介面，顯示個人儲存內容。</em></p>
@@ -2621,13 +2587,13 @@
 <li>群組管理者可設定每個人的權限（讀取 / 寫入 / 無）。</li>
 </ol>
 <hr />
-<h2 id="_3">執行自己的容器<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>工作區適合邊做邊試。要跑很久的訓練或常駐服務，就從專案的 <strong>配置</strong> 分頁部署容器。這需要專案的 <strong>管理者</strong> 角色，個人專案本來就有。見 <a href="../projects/#config-file-versioning">Config file version control</a>。</p>
+<h2 id="container">執行自己的 container<a class="headerlink" href="#container" title="Permanent link">&para;</a></h2>
+<p>Workspace 適合邊做邊試。要跑很久的訓練或常駐服務，就從專案的 <strong>Config</strong> 分頁 deploy container。這需要專案的 <strong>管理者</strong> 角色，個人專案本來就有。見 <a href="../projects/#config-file-versioning">Config file version control</a>。</p>
 <hr />
-<h2 id="_4">常見問題<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_3">常見問題<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <details class="question">
-<summary>VPN 顯示已連線，但儀表板打不開</summary>
-<p>重新匯入設定檔再連一次，有些 VPN 軟體要開 DNS update scripts。還是不行，檢查防火牆有沒有擋 UDP 連接埠 <strong>31194</strong>，再問管理員。</p>
+<summary>VPN 顯示已連線，但 dashboard 打不開</summary>
+<p>重新匯入 config file 再連一次，有些 VPN 軟體要開 DNS update scripts。還是不行，檢查防火牆有沒有擋 UDP port <strong>31194</strong>，再問管理員。</p>
 </details>
 <details class="question">
 <summary>可以在多台裝置同時連 VPN 嗎？</summary>
@@ -2635,9 +2601,9 @@
 </details>
 <details class="question">
 <summary>進階：手動檢查 VPN 連線</summary>
-<p>開終端機執行 <code>nslookup dashboard.cscc.nthu.edu.tw</code>。解析得出來、儀表板也打得開，就是連上了。</p>
+<p>開終端機執行 <code>nslookup dashboard.cscc.nthu.edu.tw</code>。解析得出來、dashboard 也打得開，就是連上了。</p>
 <p>Windows 上 OpenVPN 顯示已連線、卻連不到 <code>192.168.109.1</code> 時，開 PowerShell 執行 <code>route print | findstr 192.168.109</code>。輸出要有一條走 OpenVPN 介面的 <code>192.168.109.0</code> 路由。沒有的話，重新匯入最新版 <code>Platform-VPN.ovpn</code>。</p>
-<p>設定檔會推送 <code>cscc.nthu.edu.tw</code> 的平台 DNS 伺服器，並啟用 <code>block-outside-dns</code>，所以連線期間 Windows 只用這台 DNS。<code>Resolve-DnsName dashboard.cscc.nthu.edu.tw</code> 可以確認平台 DNS；打開 <code>http://192.168.109.201</code> 可以測最底層的連線，只要有回應，就算是「404 Not Found」，網路也是通的。</p>
+<p>Config file 會 push <code>cscc.nthu.edu.tw</code> 的平台 DNS server，並啟用 <code>block-outside-dns</code>，所以連線期間 Windows 只用這台 DNS。<code>Resolve-DnsName dashboard.cscc.nthu.edu.tw</code> 可以確認平台 DNS；打開 <code>http://192.168.109.201</code> 可以測最底層的連線，只要有回應，就算是「404 Not Found」，網路也是通的。</p>
 </details>
 <details class="question">
 <summary>驗證碼輸入正確卻還是顯示錯誤</summary>
@@ -2648,12 +2614,12 @@
 <p>要輸入 <strong>使用者名稱</strong>，不是電子郵件。密碼剛改過的話，舊密碼就不能用了。</p>
 </details>
 <details class="question">
-<summary>工作區停留在「啟動中」狀態</summary>
-<p>通常是在下載映像，大的 GPU 映像要好幾分鐘。超過 10 分鐘還是 <strong>啟動中</strong>，就問管理員專案的 <strong>計畫時段</strong> 現在有沒有開放。</p>
+<summary>Workspace 停留在「啟動中」狀態</summary>
+<p>通常是在下載 image，大的 GPU image 要好幾分鐘。超過 10 分鐘還是 <strong>啟動中</strong>，就問管理員專案的 <strong>Plan 的開放時段</strong> 現在有沒有開放。</p>
 </details>
 <details class="question">
-<summary>工作階段過期，被導向登入頁</summary>
-<p>登入狀態過一陣子就會過期，重新登入就好，工作區會繼續跑。</p>
+<summary>Session 過期，被導向登入頁</summary>
+<p>登入狀態過一陣子就會過期，重新登入就好，workspace 會繼續跑。</p>
 </details>
 
 

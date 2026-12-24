@@ -78,7 +78,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#ray-gpu-nccl" class="md-skip">
+        <a href="#ray-image-gpu-nccl-job" class="md-skip">
           跳轉到
         </a>
       
@@ -1005,10 +1005,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#2build-image" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 2：建置映像
+        步驟 2：build image
       
     </span>
   </a>
@@ -1038,10 +1038,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5" class="md-nav__link">
+  <a href="#5-job" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 5：送出工作
+        步驟 5：送出 job
       
     </span>
   </a>
@@ -1060,10 +1060,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#7" class="md-nav__link">
+  <a href="#7-session" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 7：結束工作階段
+        步驟 7：結束 session
       
     </span>
   </a>
@@ -2269,10 +2269,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2" class="md-nav__link">
+  <a href="#2build-image" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 2：建置映像
+        步驟 2：build image
       
     </span>
   </a>
@@ -2302,10 +2302,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#5" class="md-nav__link">
+  <a href="#5-job" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 5：送出工作
+        步驟 5：送出 job
       
     </span>
   </a>
@@ -2324,10 +2324,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#7" class="md-nav__link">
+  <a href="#7-session" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 7：結束工作階段
+        步驟 7：結束 session
       
     </span>
   </a>
@@ -2376,21 +2376,21 @@
   
 
 
-<h1 id="ray-gpu-nccl">用自己的 Ray 映像，在多台機器的 GPU 上跑同一個 NCCL 工作<a class="headerlink" href="#ray-gpu-nccl" title="Permanent link">&para;</a></h1>
-<p>vLLM 的 data parallel 和大部分多 GPU 的 PyTorch 程式，每個 Ray worker 上都要有 PyTorch 和 NCCL，需要的 GPU 也常常超過一台機器的張數。平台的 Ray 映像沒有 PyTorch。加上 <code>X-CSCC-Image</code> 標頭，Ray 工作階段就會改用你自己建的映像，worker 也能分散在不同機器上。下面這次實測，三張 RTX 5090 分在兩台機器，組成同一個 NCCL group，all-reduce 的 bus bandwidth 是 0.74 GB/s。</p>
-<p>這篇先建一個含 PyTorch 和 vLLM 的 Ray 映像，再從筆電送出跨機器的 NCCL all-reduce。跟著做完，你會有：</p>
+<h1 id="ray-image-gpu-nccl-job">用自己的 Ray image，在多台機器的 GPU 上跑同一個 NCCL job<a class="headerlink" href="#ray-image-gpu-nccl-job" title="Permanent link">&para;</a></h1>
+<p>vLLM 的 data parallel 和大部分多 GPU 的 PyTorch 程式，每個 Ray worker 上都要有 PyTorch 和 NCCL，需要的 GPU 也常常超過一台機器的張數。平台的 Ray image 沒有 PyTorch。加上 <code>X-CSCC-Image</code> header，Ray session 就會改用你自己建的 image，worker 也能分散在不同機器上。下面這次實測，三張 RTX 5090 分在兩台機器，組成同一個 NCCL group，all-reduce 的 bus bandwidth 是 0.74 GB/s。</p>
+<p>這篇先建一個含 PyTorch 和 vLLM 的 Ray image，再從筆電送出跨機器的 NCCL all-reduce。跟著做完，你會有：</p>
 <ul>
-<li>一個放在專案裡、Ray 工作階段能用的映像</li>
-<li>一個 worker 跑在不同機器上、都用這個映像的 Ray 工作階段</li>
+<li>一個放在專案裡、Ray session 能用的 image</li>
+<li>一個 worker 跑在不同機器上、都用這個 image 的 Ray session</li>
 <li>實際量到的 worker 之間 NCCL 頻寬</li>
 </ul>
 <h2 id="_1">事前準備<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
-<li>連得上 VPN，在某個開了 <strong>映像建置權限</strong> 的專案裡有 <strong>管理者</strong> 角色，也已經有 API token（在<a href="../../user-guide/settings/#api-tokens-and-cli">設定</a>建立）</li>
-<li>從<a href="../../user-guide/settings/#downloads">設定 → 安全性 → 下載</a>拿到的 <code>cscc-cli</code> 和 <strong>根憑證</strong></li>
+<li>連得上 VPN，在某個開了 <strong>Image build 權限</strong> 的專案裡有 <strong>管理者</strong> 角色，也已經有 API token（在<a href="../../user-guide/settings/#api-tokens-and-cli">設定</a>建立）</li>
+<li>從<a href="../../user-guide/settings/#downloads">設定 → 安全性 → 下載</a>拿到的 <code>cscc-cli</code> 和 <strong>Root CA certificate</strong></li>
 <li>筆電裝了 Python 3.10 以上</li>
-<li>專案裡有一個能用 3 張以上 GPU 的佇列</li>
-<li>大約 45 分鐘，大部分是第一次建置映像</li>
+<li>專案裡有一個能用 3 張以上 GPU 的 queue</li>
+<li>大約 45 分鐘，大部分花在第一次 build image</li>
 </ul>
 <h2 id="_2">會用到什麼<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <table>
@@ -2403,23 +2403,23 @@
 </thead>
 <tbody>
 <tr>
-<td><code>ray-vllm</code> 映像</td>
-<td>專案的映像倉庫</td>
+<td><code>ray-vllm</code> image</td>
+<td>專案的 registry</td>
 <td>Ray 2.58.0、PyTorch 2.9、vLLM 0.11.2</td>
 </tr>
 <tr>
 <td><code>ray</code> 指令</td>
 <td>你的筆電</td>
-<td>上傳資料夾、送出工作、把輸出印回來</td>
+<td>上傳資料夾、送出 job、把輸出印回來</td>
 </tr>
 <tr>
-<td>Ray 工作階段</td>
+<td>Ray session</td>
 <td>平台</td>
-<td>head 和 worker 都跑你的映像，一個 worker 一張 GPU</td>
+<td>head 和 worker 都跑你的 image，一個 worker 一張 GPU</td>
 </tr>
 <tr>
 <td><code>allreduce.py</code></td>
-<td>worker</td>
+<td>Worker</td>
 <td>一張 GPU 一個 NCCL rank，量 all-reduce 的時間</td>
 </tr>
 </tbody>
@@ -2431,9 +2431,9 @@
 <span class="k">USER</span><span class="w"> </span><span class="s">ray</span>
 <span class="k">RUN</span><span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--no-cache-dir<span class="w"> </span><span class="s2">"vllm==0.11.2"</span><span class="w"> </span><span class="s2">"ray[default]==2.58.0"</span>
 </code></pre></div>
-<p>① Ray 一定要是 2.58.0，跟平台的 Ray 工作階段同一版。
-② 保持 <code>USER ray</code>。worker 以 UID 1000 執行，在這個基底映像裡就是 <code>ray</code>。</p>
-<p>建置失敗時：</p>
+<p>① Ray 一定要是 2.58.0，跟平台的 Ray session 同一版。
+② 保持 <code>USER ray</code>。Worker 以 UID 1000 執行，在這個 base image 裡就是 <code>ray</code>。</p>
+<p>Build 失敗時：</p>
 <table>
 <thead>
 <tr>
@@ -2448,7 +2448,7 @@
 </tr>
 <tr>
 <td><code>must be a regular file or directory</code></td>
-<td>資料夾裡的符號連結換成實際檔案</td>
+<td>資料夾裡的 symlink 換成實際檔案</td>
 </tr>
 <tr>
 <td><code>Dockerfile RUN instruction uses a disallowed flag</code></td>
@@ -2456,22 +2456,22 @@
 </tr>
 </tbody>
 </table>
-<h2 id="2">步驟 2：建置映像<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<h2 id="2build-image">步驟 2：build image<a class="headerlink" href="#2build-image" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>cscc-cli<span class="w"> </span>build<span class="w"> </span>--project<span class="w"> </span>&lt;project<span class="w"> </span>id&gt;<span class="w"> </span>--name<span class="w"> </span>ray-vllm<span class="w"> </span>--tag<span class="w"> </span><span class="m">2</span>.58.0-vllm0.11.2<span class="w"> </span>.
 </code></pre></div>
-<p>建置排入佇列時，<code>cscc-cli</code> 會印出映像的目的地。這次是：</p>
+<p>Build 排入 queue 時，<code>cscc-cli</code> 會印出 image 的目的地。這次是：</p>
 <div class="highlight"><pre><span></span><code>Destination: 192.168.110.1:30003/p26000001/ray-vllm:2.58.0-vllm0.11.2
 </code></pre></div>
-<p>這次建置花了約 20 分鐘，大部分時間在下載 PyTorch 和 vLLM，映像約 11 GB。基底映像和套件不變時，重新建置會沿用快取的 layer。</p>
+<p>這次 build 花了約 20 分鐘，大部分時間在下載 PyTorch 和 vLLM，image 約 11 GB。base image 和套件不變時，重新 build 會沿用 cache 的 layer。</p>
 <h2 id="3">步驟 3：設定筆電<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
-<p>裝好 Ray、信任平台的 <strong>根憑證</strong>，再把映像寫進標頭。每一行的意思見<a href="../../user-guide/ray/#submit-a-job">提交工作</a>。</p>
+<p>裝好 Ray、信任平台的 <strong>Root CA certificate</strong>，再把 image 寫進 header。每一行的意思見<a href="../../user-guide/ray/#submit-a-job">送出 job</a>。</p>
 <div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"ray[default]==2.58.0"</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">REQUESTS_CA_BUNDLE</span><span class="o">=</span>~/Downloads/cscc-root-ca.pem
 <span class="nb">export</span><span class="w"> </span><span class="nv">SSL_CERT_FILE</span><span class="o">=</span>~/Downloads/cscc-root-ca.pem
 <span class="nb">export</span><span class="w"> </span><span class="nv">RAY_JOB_HEADERS</span><span class="o">=</span><span class="s1">'{"Authorization":"Bearer cscc_xxx","X-CSCC-GPUs":"3","X-CSCC-Queue":"&lt;queue&gt;","X-CSCC-Image":"&lt;步驟 2 的目的地&gt;"}'</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">RAY_ADDRESS</span><span class="o">=</span>https://api.cscc.nthu.edu.tw/api/v1/projects/&lt;project<span class="w"> </span>id&gt;/ray
 </code></pre></div>
-<p>要用 8 張 GPU，就把標頭改成 <code>"X-CSCC-GPUs":"8"</code>，執行時加 <code>--gpus 8</code>。</p>
+<p>要用 8 張 GPU，就把 header 改成 <code>"X-CSCC-GPUs":"8"</code>，執行時加 <code>--gpus 8</code>。</p>
 <h2 id="4-all-reduce">步驟 4：寫 all-reduce 測試<a class="headerlink" href="#4-all-reduce" title="Permanent link">&para;</a></h2>
 <p>在另一個空資料夾裡存成 <code>allreduce.py</code>：</p>
 <div class="highlight"><pre><span></span><code><span class="sd">"""Measure NCCL all-reduce bandwidth across GPU workers on several machines."""</span>
@@ -2530,14 +2530,14 @@
           <span class="sa">f</span><span class="s2">"all-reduce </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">mib</span><span class="si">}</span><span class="s2"> MiB bus bandwidth: </span><span class="si">{</span><span class="nb">min</span><span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">rows</span><span class="p">)</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> GB/s"</span><span class="p">)</span>
 </code></pre></div>
 <p>① <code>@ray.remote(num_gpus=1)</code>：一張 GPU 一個 actor，Ray 就會替每個 rank 開一個 worker。
-② rank 0 的位址加上一個沒被佔用的 port，當作 NCCL 的集合點。
+② rank 0 的位址加上一個沒被佔用的 port，當作 NCCL 的 rendezvous point。
 ③ 同一台機器上的 worker 讀到的 <code>boot_id</code> 相同，數有幾種不同的值，就知道用了幾台機器。</p>
-<h2 id="5">步驟 5：送出工作<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<h2 id="5-job">步驟 5：送出 job<a class="headerlink" href="#5-job" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>ray<span class="w"> </span>job<span class="w"> </span>submit<span class="w"> </span>--working-dir<span class="w"> </span>.<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--runtime-env-json<span class="w"> </span><span class="s1">'{"env_vars":{"NCCL_DEBUG":"INFO","NCCL_DEBUG_SUBSYS":"INIT,NET"}}'</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>--<span class="w"> </span>python<span class="w"> </span>allreduce.py<span class="w"> </span>--gpus<span class="w"> </span><span class="m">3</span>
 </code></pre></div>
-<p>新映像的第一個工作，要等每台機器各下載一次映像，這次每台大約 2 分鐘。這段時間裡 <code>ray job submit</code> 可能提早結束：</p>
+<p>新 image 的第一個 job，要等每台機器各下載一次 image，這次每台大約 2 分鐘。這段時間裡 <code>ray job submit</code> 可能提早結束：</p>
 <table>
 <thead>
 <tr>
@@ -2549,17 +2549,17 @@
 <tbody>
 <tr>
 <td><code>Failed to connect to Ray at address</code></td>
-<td>叢集 2 分鐘內沒準備好</td>
+<td>Cluster 2 分鐘內沒準備好</td>
 <td>再執行一次同一個指令</td>
 </tr>
 <tr>
 <td><code>WebSocket connection closed unexpectedly with close code 1006</code></td>
-<td>工作已經收下，只是 worker 啟動時輸出串流斷了</td>
-<td>工作會繼續跑，用 <code>ray job logs &lt;job id&gt;</code> 和 <code>ray job status &lt;job id&gt;</code> 追蹤</td>
+<td>Job 已經收下，只是 worker 啟動時輸出 stream 斷了</td>
+<td>Job 會繼續跑，用 <code>ray job logs &lt;job id&gt;</code> 和 <code>ray job status &lt;job id&gt;</code> 追蹤</td>
 </tr>
 </tbody>
 </table>
-<p>這次輸出串流在 2 分 23 秒時斷掉，工作在送出後 173 秒成功。worker 已經起來的叢集，同樣的工作只要 24 秒。</p>
+<p>這次輸出 stream 在 2 分 23 秒時斷掉，job 在送出後 173 秒成功。Worker 已經起來的 cluster，同樣的 job 只要 24 秒。</p>
 <h2 id="6">步驟 6：看結果<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>rank 0  machine 513bdbb4  NVIDIA GeForce RTX 5090    480.6 ms   0.74 GB/s
 rank 1  machine 513bdbb4  NVIDIA GeForce RTX 5090    480.6 ms   0.74 GB/s
@@ -2577,23 +2577,23 @@ NCCL INFO Channel 00/0 : 0[0] -&gt; 1[0] [receive] via NET/Socket/0
 <li><code>via NET/Socket</code> 代表走 TCP。同一台機器上的 rank 也一樣，因為每個 worker 是分開的。</li>
 <li>256 MiB 的 bus bandwidth 是 0.74 GB/s，一次 all-reduce 花 0.48 秒。幾次測下來介於 0.58 到 0.74 GB/s，設 <code>NCCL_SOCKET_NTHREADS=4</code>、<code>NCCL_NSOCKS_PERTHREAD=4</code> 也沒有變快，用預設值就好。</li>
 </ul>
-<p>每個 worker 會保留一張 GPU 和 16 GiB 記憶體。之前試過要 4 張 GPU，第四個 worker 一直在等：唯一還有空 GPU 的機器，記憶體不夠，程式也跟著卡住。送出前先到儀表板首頁的 <strong>GPU Cluster Status</strong> 看還有幾張空的 GPU。想少用幾張，就把 <code>--gpus</code> 調小；要調低 <code>X-CSCC-GPUs</code>，得先結束工作階段。</p>
-<h2 id="7">步驟 7：結束工作階段<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
-<p>想馬上把 GPU 還回去，打開專案的 <strong>Ray</strong> 分頁，在 <strong>Ray 工作階段</strong> 按 <strong>結束工作階段</strong>。</p>
+<p>每個 worker 會保留一張 GPU 和 16 GiB memory。之前試過要 4 張 GPU，第四個 worker 一直在等：唯一還有空 GPU 的機器，memory 不夠，程式也跟著卡住。送出前先到 dashboard 首頁的 <strong>GPU Cluster Status</strong> 看還有幾張空的 GPU。想少用幾張，就把 <code>--gpus</code> 調小；要調低 <code>X-CSCC-GPUs</code>，得先結束 session。</p>
+<h2 id="7-session">步驟 7：結束 session<a class="headerlink" href="#7-session" title="Permanent link">&para;</a></h2>
+<p>想馬上把 GPU 還回去，打開專案的 <strong>Ray</strong> 分頁，在 <strong>Ray session</strong> 按 <strong>結束 session</strong>。</p>
 <h2 id="_3">成果<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>現在你有一個用自己映像、跨多台機器 GPU 的 Ray 工作階段，也知道 NCCL 的基準頻寬。換成你自己的工作：</p>
+<p>現在你有一個用自己 image、跨多台機器 GPU 的 Ray session，也知道 NCCL 的基準頻寬。換成你自己的 job：</p>
 <ul>
-<li>套件（PyTorch、vLLM）放進映像，程式碼用 <code>--working-dir</code> 上傳，改程式就不必重新建置。照 <code>allreduce.py</code> 的做法，一張 GPU 開一個 rank。</li>
+<li>套件（PyTorch、vLLM）放進 image，程式碼用 <code>--working-dir</code> 上傳，改程式就不必重新 build。照 <code>allreduce.py</code> 的做法，一張 GPU 開一個 rank。</li>
 <li>在 Ray 上跑 vLLM 的 data parallel 時，模型權重放在群組儲存空間（<code>/mnt/shared/&lt;儲存空間名稱&gt;/...</code>），每個 worker 才讀得到同一個路徑。</li>
-<li><code>X-CSCC-Image</code> 用 tag 指定映像，重新建置就換新 tag；執行中的工作階段會一直用它開起來時的映像。</li>
-<li>worker 之間走 TCP，抓 0.6 到 0.7 GB/s：一次 256 MiB 的 all-reduce 大約半秒。每一步都要交換這麼多資料的工作，時間大多會花在網路上。</li>
+<li><code>X-CSCC-Image</code> 用 tag 指定 image，重新 build 就換新 tag；執行中的 session 會一直用它開起來時的 image。</li>
+<li>Worker 之間走 TCP，抓 0.6 到 0.7 GB/s：一次 256 MiB 的 all-reduce 大約半秒。每一步都要交換這麼多資料的 job，時間大多會花在網路上。</li>
 </ul>
 <h2 id="_4">延伸閱讀<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../../user-guide/ray/">Ray 工作</a>：標頭、配額、錯誤</li>
-<li><a href="../cli-build-image/">從筆電建置映像</a></li>
-<li><a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html">NCCL 環境變數</a></li>
-<li><a href="https://docs.vllm.ai/en/latest/serving/data_parallel_deployment.html">vLLM data parallel 部署</a></li>
+<li><a href="../../user-guide/ray/">Ray job</a>：header、quota、錯誤</li>
+<li><a href="../cli-build-image/">從筆電 build 自己的 image</a></li>
+<li><a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html">NCCL environment variable</a></li>
+<li><a href="https://docs.vllm.ai/en/latest/serving/data_parallel_deployment.html">vLLM data parallel deployment</a></li>
 </ul>
 
 

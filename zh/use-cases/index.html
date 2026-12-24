@@ -2102,7 +2102,7 @@
   <a href="#images-and-cli" class="md-nav__link">
     <span class="md-ellipsis">
       
-        映像與 CLI
+        Image 與 CLI
       
     </span>
   </a>
@@ -2113,7 +2113,7 @@
   <a href="#gpu-desktops" class="md-nav__link">
     <span class="md-ellipsis">
       
-        GPU 桌面
+        GPU Desktop
       
     </span>
   </a>
@@ -2141,7 +2141,7 @@
 
 
 <h1 id="_1">使用案例<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<p>各功能的說明請看<a href="../user-guide/">使用指南</a>；<code>cscc-cli</code> 和根憑證在儀表板的<a href="../user-guide/settings/#downloads">設定 → 安全性 → 下載</a>。</p>
+<p>各功能的說明請看<a href="../user-guide/">使用指南</a>；<code>cscc-cli</code> 和 Root CA certificate 在 dashboard 的<a href="../user-guide/settings/#downloads">設定 → 安全性 → 下載</a>。</p>
 <h2 id="llm-inference">大型語言模型推論<a class="headerlink" href="#llm-inference" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -2175,12 +2175,12 @@
 <td>一千萬筆資料批次推論，每張 GPU 載入一份模型，比較一張和兩張 GPU 的速度</td>
 </tr>
 <tr>
-<td><a href="ray-custom-image-multinode/">用自己的 Ray 映像，在多台機器的 GPU 上跑同一個 NCCL 工作</a></td>
-<td>建一個含 PyTorch 和 vLLM 的 Ray 映像，跨機器跑 NCCL all-reduce，量出頻寬</td>
+<td><a href="ray-custom-image-multinode/">用自己的 Ray image，在多台機器的 GPU 上跑同一個 NCCL job</a></td>
+<td>建一個含 PyTorch 和 vLLM 的 Ray image，跨機器跑 NCCL all-reduce，量出頻寬</td>
 </tr>
 <tr>
-<td><a href="ray-placement-group-gang/">等所有 GPU 到齊再開始 Ray 工作</a></td>
-<td>用 placement group 一次要齊所有 GPU，等超過時限就放手；工作設定可用 JSON、YAML 或 HTTP body 送出</td>
+<td><a href="ray-placement-group-gang/">等所有 GPU 到齊再開始 Ray job</a></td>
+<td>用 placement group 一次要齊所有 GPU，等超過時限就放手；job 設定可用 JSON、YAML 或 HTTP body 送出</td>
 </tr>
 </tbody>
 </table>
@@ -2195,11 +2195,11 @@
 <tbody>
 <tr>
 <td><a href="config-file-ddp/">用 config file 在兩張 GPU 上訓練</a></td>
-<td>把 PyTorch DDP 訓練寫成 YAML，從儀表板部署，比較一張和兩張 GPU 的時間</td>
+<td>把 PyTorch DDP 訓練寫成 YAML，從 dashboard deploy，比較一張和兩張 GPU 的時間</td>
 </tr>
 </tbody>
 </table>
-<h2 id="images-and-cli">映像與 CLI<a class="headerlink" href="#images-and-cli" title="Permanent link">&para;</a></h2>
+<h2 id="images-and-cli">Image 與 CLI<a class="headerlink" href="#images-and-cli" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -2209,12 +2209,12 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="cli-build-image/">從筆電建置自己的映像</a></td>
-<td>安裝 <code>cscc-cli</code>，在平台上建置映像，再寫進 config file 裡用</td>
+<td><a href="cli-build-image/">從筆電 build 自己的 image</a></td>
+<td>安裝 <code>cscc-cli</code>，在平台上 build image，再寫進 config file 裡用</td>
 </tr>
 </tbody>
 </table>
-<h2 id="gpu-desktops">GPU 桌面<a class="headerlink" href="#gpu-desktops" title="Permanent link">&para;</a></h2>
+<h2 id="gpu-desktops">GPU Desktop<a class="headerlink" href="#gpu-desktops" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -2224,8 +2224,8 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="remote-desktop-tensorboard/">在 GPU 桌面看訓練結果</a></td>
-<td>在瀏覽器開 Linux 桌面，畫出儲存空間裡訓練紀錄的曲線</td>
+<td><a href="remote-desktop-tensorboard/">在 GPU Desktop 看訓練結果</a></td>
+<td>在瀏覽器開 Linux 桌面，畫出儲存空間裡訓練 log 的曲線</td>
 </tr>
 </tbody>
 </table>

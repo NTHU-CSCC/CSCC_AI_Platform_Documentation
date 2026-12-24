@@ -1142,7 +1142,7 @@
   <a href="#step-3-deploy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 3：部署
+        步驟 3：deploy
       
     </span>
   </a>
@@ -2250,7 +2250,7 @@
   <a href="#step-3-deploy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        步驟 3：部署
+        步驟 3：deploy
       
     </span>
   </a>
@@ -2311,17 +2311,17 @@
 
 
 <h1 id="config-file-gpu">用 config file 在兩張 GPU 上訓練<a class="headerlink" href="#config-file-gpu" title="Permanent link">&para;</a></h1>
-<p>訓練在 notebook 裡跑通之後，通常不會一直留在 notebook。程式寫好之後，你會希望它自己跑、能用不只一張 GPU、結果也留得下來。Config file 就是做這件事的：幾行 YAML，平台把它排成一個工作，掛上你的儲存空間，給它方案允許的 GPU。下面這次實測，用 PyTorch DistributedDataParallel（DDP）在兩張 RTX 5090 上訓練 ResNet-18，速度是一張的 1.4 倍，準確率一樣。</p>
+<p>訓練在 notebook 裡跑通之後，通常不會一直留在 notebook。程式寫好之後，你會希望它自己跑、能用不只一張 GPU、結果也留得下來。Config file 就是做這件事的：幾行 YAML，平台把它排成一個 job，掛上你的儲存空間，給它 plan 允許的 GPU。下面這次實測，用 PyTorch DistributedDataParallel（DDP）在兩張 RTX 5090 上訓練 ResNet-18，速度是一張的 1.4 倍，準確率一樣。</p>
 <p>這篇用 DDP 在 CIFAR-10 上訓練 ResNet-18，先用一張 GPU，再用兩張。跟著做完，你會有：</p>
 <ul>
-<li>一支 DDP 訓練程式，工作分到幾張 GPU 就用幾張</li>
-<li>從儀表板部署的 config file，一張和兩張 GPU 各一份</li>
-<li>存在儲存空間的 TensorBoard 日誌、模型檔，以及一張 GPU 和兩張 GPU 的實測比較</li>
+<li>一支 DDP 訓練程式，job 分到幾張 GPU 就用幾張</li>
+<li>從 dashboard deploy 的 config file，一張和兩張 GPU 各一份</li>
+<li>存在儲存空間的 TensorBoard log、模型檔，以及一張 GPU 和兩張 GPU 的實測比較</li>
 </ul>
 <h2 id="_1">事前準備<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <ul>
-<li>在某個專案有 <strong>管理者</strong> 角色，專案裡有能用 2 張 GPU 的佇列</li>
-<li><a href="../cli-build-image/">從筆電建置自己的映像</a>建好的 <code>ddp-trainer</code> 映像，或任何裝了 PyTorch 的映像</li>
+<li>在某個專案有 <strong>管理者</strong> 角色，專案裡有能用 2 張 GPU 的 queue</li>
+<li><a href="../cli-build-image/">從筆電 build 自己的 image</a>建好的 <code>ddp-trainer</code> image，或任何裝了 PyTorch 的 image</li>
 <li>大約 15 分鐘</li>
 </ul>
 <h2 id="_2">會用到什麼<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
@@ -2336,28 +2336,28 @@
 <tbody>
 <tr>
 <td>Config file</td>
-<td>專案的 <strong>配置</strong> 分頁</td>
-<td>描述工作：映像、指令、CPU、記憶體、GPU、儲存空間</td>
+<td>專案的 <strong>Config</strong> 分頁</td>
+<td>描述 job：image、指令、CPU、memory、GPU、儲存空間</td>
 </tr>
 <tr>
 <td><code>torchrun</code></td>
-<td>工作的容器</td>
-<td>每張 GPU 啟動一個訓練程序</td>
+<td>Job 的 container</td>
+<td>每張 GPU 啟動一個訓練 process</td>
 </tr>
 <tr>
 <td><code>train_ddp.py</code></td>
-<td>每個程序</td>
+<td>每個 process</td>
 <td>各自算每一批資料的一部分，DDP 負責平均梯度</td>
 </tr>
 <tr>
 <td><code>/workspace</code></td>
 <td>你的儲存空間</td>
-<td>CIFAR-10、TensorBoard 日誌、模型檔</td>
+<td>CIFAR-10、TensorBoard log、模型檔</td>
 </tr>
 </tbody>
 </table>
 <h2 id="step-1-write-the-training-script">步驟 1：寫訓練程式<a class="headerlink" href="#step-1-write-the-training-script" title="Permanent link">&para;</a></h2>
-<p>上一篇建好的映像裡，這支程式已經放在 <code>/app/train_ddp.py</code>：</p>
+<p>上一篇建好的 image 裡，這支程式已經放在 <code>/app/train_ddp.py</code>：</p>
 <div class="highlight"><pre><span></span><code><span class="sd">"""Train ResNet-18 on CIFAR-10 with DistributedDataParallel.</span>
 
 <span class="sd">Launch with torchrun; every process drives one GPU. Rank 0 writes</span>
@@ -2455,11 +2455,11 @@
 <span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">main</span><span class="p">()</span>
 </code></pre></div>
-<p>① <code>DistributedSampler</code> 讓每個程序拿到不同的一份資料，兩張 GPU 合起來，每個 epoch 每張圖剛好看一次。
+<p>① <code>DistributedSampler</code> 讓每個 process 拿到不同的一份資料，兩張 GPU 合起來，每個 epoch 每張圖剛好看一次。
 ② 學習率跟著 GPU 數放大（<code>0.1 × batch × GPU 數 / 256</code>），因為實際的 batch 也變大了。
-③ 只有 rank 0 下載資料、寫日誌、存模型，其他程序在 <code>dist.barrier()</code> 等它。</p>
+③ 只有 rank 0 下載資料、寫 log、存模型，其他 process 在 <code>dist.barrier()</code> 等它。</p>
 <h2 id="step-2-write-the-config-file">步驟 2：寫 config file<a class="headerlink" href="#step-2-write-the-config-file" title="Permanent link">&para;</a></h2>
-<p>打開 <strong>專案 → [你的專案] → 配置</strong>，按 <strong>新增檔案</strong>，貼上下面的內容，存成 <code>ddp-gpus2.yaml</code>：</p>
+<p>打開 <strong>專案 → [你的專案] → Config</strong>，按 <strong>新增檔案</strong>，貼上下面的內容，存成 <code>ddp-gpus2.yaml</code>：</p>
 <div class="highlight"><pre><span></span><code><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">batch/v1</span>
 <span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Job</span>
 <span class="nt">metadata</span><span class="p">:</span>
@@ -2495,12 +2495,12 @@
 <span class="w">          </span><span class="nt">persistentVolumeClaim</span><span class="p">:</span>
 <span class="w">            </span><span class="nt">claimName</span><span class="p">:</span><span class="w"> </span><span class="s">"{{userVolume}}"</span>
 </code></pre></div>
-<p>① <code>platform-go/dra-gpu-model</code> 標籤和 <code>nvidia.com/gpu-dra</code> 數量，就是在 <strong>資源精靈</strong> 選 GPU 型號和張數時它寫進去的兩行。部署對話框從這個標籤讀出 GPU 型號。
-② CPU 和記憶體跟著 GPU 數加倍。每個訓練程序開 6 個讀資料的 worker，兩張 GPU 只給 8 顆 CPU 的話，GPU 會一直在等資料。
-③ <code>{{userVolume}}</code> 把你的個人儲存空間掛在 <code>/workspace</code>，資料和結果在工作結束後都還在。</p>
-<p>一張 GPU 的版本另存成 <code>ddp-gpus1.yaml</code>：名稱改成 <code>ddp-resnet18-gpus1</code>，<code>--nproc_per_node=1</code>、<code>nvidia.com/gpu-dra: "1"</code>，CPU 8 顆、記憶體 <code>24Gi</code>。</p>
-<h2 id="step-3-deploy">步驟 3：部署<a class="headerlink" href="#step-3-deploy" title="Permanent link">&para;</a></h2>
-<p>在檔案的版本列按 <strong>部署</strong>，選佇列後確認。工作會出現在 <strong>資源 → Pods</strong>，打開它的日誌就能看訓練進度：</p>
+<p>① <code>platform-go/dra-gpu-model</code> label 和 <code>nvidia.com/gpu-dra</code> 數量，就是在 <strong>Resource Wizard</strong> 選 GPU 型號和張數時它寫進去的兩行。Deploy 對話框從這個 label 讀出 GPU 型號。
+② CPU 和 memory 跟著 GPU 數加倍。每個訓練 process 開 6 個讀資料的 worker，兩張 GPU 只給 8 顆 CPU 的話，GPU 會一直在等資料。
+③ <code>{{userVolume}}</code> 把你的個人儲存空間掛在 <code>/workspace</code>，資料和結果在 job 結束後都還在。</p>
+<p>一張 GPU 的版本另存成 <code>ddp-gpus1.yaml</code>：名稱改成 <code>ddp-resnet18-gpus1</code>，<code>--nproc_per_node=1</code>、<code>nvidia.com/gpu-dra: "1"</code>，CPU 8 顆、memory <code>24Gi</code>。</p>
+<h2 id="step-3-deploy">步驟 3：deploy<a class="headerlink" href="#step-3-deploy" title="Permanent link">&para;</a></h2>
+<p>在檔案的版本列按 <strong>Deploy</strong>，選 queue 後確認。Job 會出現在 <strong>資源 → Pods</strong>，打開它的 log 就能看訓練進度：</p>
 <div class="highlight"><pre><span></span><code>epoch 1/15  loss 1.601  test acc 0.462  2.1s  23773 img/s
 epoch 2/15  loss 1.469  test acc 0.506  1.5s  32684 img/s
 epoch 3/15  loss 1.008  test acc 0.559  1.5s  33115 img/s
@@ -2509,9 +2509,9 @@ epoch 13/15  loss 0.448  test acc 0.803  2.0s  25552 img/s
 epoch 14/15  loss 0.411  test acc 0.816  1.6s  30847 img/s
 epoch 15/15  loss 0.433  test acc 0.821  1.6s  30897 img/s
 </code></pre></div>
-<p>映像第一次啟動前會先掃描已知漏洞，所以第一次會在這一步等幾分鐘，之後就直接啟動。第一次執行也會把 CIFAR-10（170 MB）下載到 <code>/workspace/cifar10</code>。</p>
+<p>Image 第一次啟動前會先掃描已知漏洞，所以第一次會在這一步等幾分鐘，之後就直接啟動。第一次執行也會把 CIFAR-10（170 MB）下載到 <code>/workspace/cifar10</code>。</p>
 <h2 id="step-4-compare-one-and-two-gpus">步驟 4：比較一張和兩張 GPU<a class="headerlink" href="#step-4-compare-one-and-two-gpus" title="Permanent link">&para;</a></h2>
-<p>用同樣的方式部署 <code>ddp-gpus1.yaml</code>。兩次都訓練 15 個 epoch：</p>
+<p>用同樣的方式 deploy <code>ddp-gpus1.yaml</code>。兩次都訓練 15 個 epoch：</p>
 <table>
 <thead>
 <tr>
@@ -2540,17 +2540,17 @@ epoch 15/15  loss 0.433  test acc 0.821  1.6s  30897 img/s
 <li>兩張 GPU 的速度是一張的 1.4 倍，準確率的差距在每次訓練本來就會有的誤差內。</li>
 <li>沒有快到 2 倍，是因為 ResNet-18 處理 32×32 的小圖，一步只要幾毫秒。每一步還是要在 CPU 上讀圖、做資料增強，再在 GPU 之間平均梯度，這些成本不會因為多一張 GPU 變少。模型越大、圖越大，每一步花在 GPU 上的時間比例越高，就越接近 2 倍。</li>
 </ul>
-<p>每次訓練都會在 <code>/workspace/ddp-runs/</code> 底下留一個資料夾（<code>gpus1/</code>、<code>gpus2/</code>），裡面是 TensorBoard 日誌，還有 <code>resnet18-gpus2.pt</code> 這樣的模型檔。<a href="../remote-desktop-tensorboard/">在 GPU 桌面看訓練結果</a>會把它們畫出來。</p>
+<p>每次訓練都會在 <code>/workspace/ddp-runs/</code> 底下留一個資料夾（<code>gpus1/</code>、<code>gpus2/</code>），裡面是 TensorBoard log，還有 <code>resnet18-gpus2.pt</code> 這樣的模型檔。<a href="../remote-desktop-tensorboard/">在 GPU Desktop 看訓練結果</a>會把它們畫出來。</p>
 <h2 id="_3">成果<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
-<p>你用一份 YAML 描述訓練，佇列允許幾張 GPU 就能用幾張，每次的日誌和模型都留在儲存空間。換成你自己的模型：</p>
+<p>你用一份 YAML 描述訓練，queue 允許幾張 GPU 就能用幾張，每次的 log 和模型都留在儲存空間。換成你自己的模型：</p>
 <ul>
 <li>把 <code>train_ddp.py</code> 的資料集和模型換掉，<code>DistributedSampler</code>、<code>DDP(...)</code> 和 rank 0 的判斷都留著。</li>
-<li>要加 GPU，只改 GPU 數、<code>--nproc_per_node</code>，以及 CPU 和記憶體。</li>
-<li>工作跑完後，刪掉它的執行個體，列表上那一筆就會移除。<code>/workspace</code> 裡的檔案都還在。</li>
+<li>要加 GPU，只改 GPU 數、<code>--nproc_per_node</code>，以及 CPU 和 memory。</li>
+<li>Job 跑完後，刪掉它的 instance，列表上那一筆就會移除。<code>/workspace</code> 裡的檔案都還在。</li>
 </ul>
 <h2 id="_4">延伸閱讀<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <ul>
-<li><a href="../../user-guide/projects/#config-file-versioning">Config file</a>：版本、部署規則、GPU</li>
+<li><a href="../../user-guide/projects/#config-file-versioning">Config file</a>：版本、deploy 規則、GPU</li>
 <li><a href="https://docs.pytorch.org/tutorials/intermediate/ddp_tutorial.html">PyTorch DDP 教學（英文）</a></li>
 <li><a href="https://docs.pytorch.org/docs/stable/elastic/run.html">torchrun（英文）</a></li>
 </ul>
